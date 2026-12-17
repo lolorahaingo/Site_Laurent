@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Entraînement calcul littéral</title>
+<meta name="claude:search" content="Page d'exercices interactifs pour s'entraîner au calcul littéral : résoudre des équations en faisant la même opération des deux côtés, le signe moins devant une parenthèse, développer, identités remarquables, isoler une lettre dans une formule et fractions. Les exercices sont générés au hasard, la réponse tapée est vérifiée automatiquement et la correction s'affiche étape par étape. Fiche d'entraînement de maths niveau collège / lycée.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=Spectral:ital,wght@1,500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1020);--ink:light-dark(#0d1424,#eef1fb);--mute:light-dark(#5b6479,#9aa3ba);--pale:light-dark(#eef2ff,#151b33);--rule:light-dark(#dde3f3,#26304f);--blue:light-dark(#1f4fff,#6f8cff);--red:light-dark(#d4002a,#ff5c7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+i{font-family:Spectral,Georgia,serif;font-style:italic;font-weight:500;font-size:1.08em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;font-size:.9em}
+.fr>span{line-height:1.2;padding:0 .2em}.fr>span:first-child{border-bottom:2px solid currentColor}
+.band{padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:600 16px Inter,sans-serif;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff}
+:root[data-theme=dark] header,:root:not([data-theme=light]) header{background:#1f4fff}
+header h1{font-size:clamp(32px,5vw,52px)}
+header p{margin:.6em 0 0;max-width:66ch;opacity:.94}
+</style>
+<header class="band"><div class="wrap">
+<h1>Calcul littéral : l'entraînement</h1>
+<p>Une équation, c'est une balance en équilibre : <b>ce que tu fais d'un côté, tu le fais de l'autre</b>. Tout le reste découle de cette idée. Prends les thèmes dans l'ordre et passe au suivant quand tu en réussis 4 sur 5 du premier coup.</p>
+</div></header>
+
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:clamp(18px,3vw,28px)}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--pale);color:var(--ink);white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs small{font-weight:400;opacity:.75;margin-left:6px}
+.lab{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.card{border:2px solid var(--ink);border-radius:16px;padding:clamp(18px,3vw,32px)}
+.ins{font:700 15px Inter,sans-serif;color:var(--blue);margin:0 0 10px}
+.q{font:500 clamp(28px,5vw,44px)/1.35 Inter,sans-serif;margin:0 0 22px;overflow-x:auto;white-space:nowrap;padding:4px 0}
+.ans{display:flex;gap:10px;flex-wrap:wrap}
+.ans input{flex:1 1 220px;font:500 20px Inter,sans-serif;min-height:52px;padding:0 14px;border:2px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ans input:focus{border-color:var(--blue)}
+.go{min-height:52px;padding:0 22px;border:0;border-radius:10px;background:var(--blue);color:#fff}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.keys button{min-width:44px;min-height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--pale);color:var(--ink);font:500 18px Inter,sans-serif}
+.help{font-size:14px;color:var(--mute);margin:6px 0 0}
+#fb{min-height:28px;margin:16px 0 0;font-weight:600}
+#fb.ok{color:var(--blue)}#fb.ko{color:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.acts button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+#steps{margin:20px 0 0;padding:0 0 0 1.3em}
+#steps li{margin:0 0 14px;padding-left:4px}
+#steps p{margin:0 0 4px}
+.m{font:500 clamp(19px,2.6vw,24px)/1.6 Inter,sans-serif;overflow-x:auto;white-space:nowrap}
+.side h2{font-size:clamp(24px,3vw,30px);margin-bottom:12px}
+.rule{background:var(--pale);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
+.rule p{margin:0 0 10px}.rule p:last-child{margin:0}
+.rule .m{font-size:20px}
+.score{margin-top:20px}
+.score strong{font:700 44px "Space Grotesk",sans-serif;display:block;line-height:1}
+.score span{color:var(--mute);font-size:15px}
+.bar{height:10px;border-radius:5px;background:var(--rule);margin-top:10px;overflow:hidden}
+.bar div{height:100%;background:var(--blue);width:0}
+.reset{margin-top:10px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--rule);background:transparent;color:var(--mute);font-size:14px}
+</style>
+<main class="band"><div class="wrap">
+<nav class="tabs" id="tabs" aria-label="Thèmes"></nav>
+<div class="lab">
+<section class="card" aria-live="polite">
+<p class="ins" id="ins"></p>
+<p class="q" id="q"></p>
+<div class="ans">
+<input id="rep" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ta réponse" placeholder="Ta réponse">
+<button class="go" id="check" type="button">Vérifier</button>
+</div>
+<div class="keys" id="keys"></div>
+<p class="help">Écris par exemple <b>-3</b>, <b>5/2</b>, <b>2x^2 - 3x + 1</b> ou <b>(y + 6)/3</b>. Le carré : <b>^2</b> ou la touche ².</p>
+<p id="fb"></p>
+<div class="acts">
+<button id="show" type="button">Voir la correction</button>
+<button id="next" type="button">Nouvel exercice</button>
+</div>
+<ol id="steps"></ol>
+</section>
+<aside class="side">
+<h2 id="rt"></h2>
+<div class="rule" id="rule"></div>
+<div class="score">
+<strong id="sc"></strong><span id="scl"></span>
+<div class="bar"><div id="scb"></div></div>
+<button class="reset" id="reset" type="button">Remettre le score de ce thème à zéro</button>
+</div>
+</aside>
+</div>
+</div></main>
+
+<script>
+{
+/* ---------- outils ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const NZ=(a,b,min=1)=>{let v;do v=R(a,b);while(Math.abs(v)<min);return v};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const N=v=>String(v).replace('-','−');
+const h=s=>String(s).replace(/\^2/g,'²').replace(/\*/g,' × ').replace(/-/g,'−').replace(/([A-Za-z])/g,'<i>$1</i>');
+const F=(n,d)=>`<span class="fr"><span>${h(n)}</span><span>${h(d)}</span></span>`;
+const X='<i>x</i>';
+const s=(t,m)=>`<p>${t}</p>${m?`<div class="m">${m}</div>`:''}`;
+function poly(ts){let o='';for(const[c,v]of ts){if(!c)continue;const a=Math.abs(c),b=v?(a===1?'':a)+v:String(a);o+=o?(c<0?' - ':' + ')+b:(c<0?'-':'')+b}return o||'0'}
+const lin=(a,b,v='x')=>poly([[a,v],[b,'']]);
+const pn=v=>v<0?`(${v})`:String(v);
+const T=(c,v)=>c<0?`(${poly([[c,v]])})`:poly([[c,v]]);
+const rm=c=>c>0?[`on enlève ${c} des deux côtés`,` - ${c}`]:[`on ajoute ${-c} des deux côtés`,` + ${-c}`];
+const kx=k=>k===1?'x':k+'x';
+const div=(c,l,r)=>s(`On divise les deux côtés par ${N(c)} :`,h(`${l} ÷ ${pn(c)} = ${r} ÷ ${pn(c)}`));
+
+/* ---------- lecteur d'expressions ---------- */
+function parse(str){
+  const z=str.replace(/[−–]/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/,/g,'.').replace(/²/g,'^2').replace(/\s+/g,'');
+  if(!z)throw 0;
+  const tk=[];let i=0;
+  while(i<z.length){const c=z[i];
+    if(/[0-9.]/.test(c)){let j=i;while(j<z.length&&/[0-9.]/.test(z[j]))j++;const v=z.slice(i,j);if(!/^(\d+\.?\d*|\.\d+)$/.test(v))throw 0;tk.push({t:'n',v:+v});i=j}
+    else if(/[a-zA-Z]/.test(c)){tk.push({t:'v',v:c});i++}
+    else if('+-*/^()'.includes(c)){tk.push({t:c});i++}
+    else throw 0}
+  let p=0;const eat=t=>tk[p]&&tk[p].t===t?(p++,true):false;
+  function E(){let n=Tm();for(;;){if(eat('+')){const a=n,b=Tm();n=V=>a(V)+b(V)}else if(eat('-')){const a=n,b=Tm();n=V=>a(V)-b(V)}else return n}}
+  function Tm(){let n=Fa();for(;;){const k=tk[p];if(!k)return n;
+    if(k.t==='*'||k.t==='/'){p++;const a=n,b=Fa();n=k.t==='*'?V=>a(V)*b(V):V=>a(V)/b(V)}
+    else if(k.t==='n'||k.t==='v'||k.t==='('){const a=n,b=Po();n=V=>a(V)*b(V)}
+    else return n}}
+  function Fa(){if(eat('-')){const a=Fa();return V=>-a(V)}if(eat('+'))return Fa();return Po()}
+  function Po(){let a=At();while(eat('^')){const b=Fa(),c=a;a=V=>c(V)**b(V)}return a}
+  function At(){const k=tk[p++];if(!k)throw 0;
+    if(k.t==='n')return()=>k.v;
+    if(k.t==='v')return V=>{if(!(k.v in V))throw{lettre:k.v};return V[k.v]};
+    if(k.t==='('){const e=E();if(!eat(')'))throw 0;return e}throw 0}
+  const f=E();if(p<tk.length)throw 0;return f;
+}
+const near=(a,b)=>Math.abs(a-b)<=1e-7*Math.max(1,Math.abs(a),Math.abs(b));
+function samples(vars){const out=[];for(let n=0;n<6;n++){const V={};for(const v of vars)V[v]=1.3+Math.random()*5.4;out.push(V)}return out}
+function same(f,g,vars){for(const V of samples(vars)){const a=f(V),b=g(V);if(!isFinite(a)||!isFinite(b)||!near(a,b))return false}return true}
+
+/* ---------- générateurs ---------- */
+const G={
+plus(){
+  const x=R(-9,9),v=R(0,3),st=[];let L,Rr;
+  if(v<3){
+    const a=NZ(-9,9),b=x+a,[t,o]=rm(a);
+    if(v===0){L=lin(1,a);Rr=String(b)}else if(v===1){L=`${a} + x`;Rr=String(b)}else{L=String(b);Rr=lin(1,a)}
+    st.push(s(`On veut ${X} tout seul : ${t}.`,h(`${L}${o} = ${Rr}${o}`)));
+    st.push(s('On calcule chaque côté :',h(v===2?`${x} = x`:`x = ${x}`)));
+    if(v===2)st.push(s(`C'est la même chose que :`,h(`x = ${x}`)));
+  }else{
+    const a=NZ(-9,9),b=a-x;L=`${a} - x`;Rr=String(b);
+    st.push(s(`Le ${X} a un − devant lui. On ajoute ${X} des deux côtés pour s'en débarrasser :`,h(`${a} - x + x = ${b} + x`)));
+    st.push(s('Ça donne :',h(`${a} = ${b} + x`)));
+    if(b){const[t,o]=rm(b);st.push(s(`Puis ${t} :`,h(`${a}${o} = ${b} + x${o}`)))}
+    st.push(s('Donc :',h(`x = ${x}`)));
+  }
+  return{ins:`Résous l'équation (trouve ${X})`,q:h(`${L} = ${Rr}`),kind:'num',ans:x,eq:[L,Rr],steps:st};
+},
+fois(){
+  const v=R(0,4),st=[];let L,Rr,x,q;
+  if(v===0){const a=NZ(-9,9,2);x=R(-9,9);const b=a*x;L=poly([[a,'x']]);Rr=String(b);
+    st.push(div(a,L,b));st.push(s('Donc :',h(`x = ${x}`)));}
+  else if(v===1){const a=R(2,9),b=R(-9,9);x=a*b;L=`x/${a}`;Rr=String(b);q=`${F('x',a)} = ${N(b)}`;
+    st.push(s(`${X} est divisé par ${a}. On multiplie les deux côtés par ${a} :`,`${F('x',a)} ${h('*')} ${a} = ${h(`${b} * ${a}`)}`));
+    st.push(s('Donc :',h(`x = ${x}`)));}
+  else if(v===2){const b=NZ(-9,9);x=-b;L='-x';Rr=String(b);
+    st.push(s(`−${X}, c'est (−1) × ${X}. On divise les deux côtés par −1, ce qui change le signe des deux côtés :`,h(`x = ${x}`)));}
+  else if(v===3){const a=NZ(-9,9,2),b=NZ(-9,9);x=R(-9,9);const c=a*x+b,[t,o]=rm(b);L=lin(a,b);Rr=String(c);
+    st.push(s(`D'abord les + et les − : ${t}.`,h(`${L}${o} = ${c}${o}`)));
+    st.push(s('Ça donne :',h(`${poly([[a,'x']])} = ${c-b}`)));
+    st.push(div(a,poly([[a,'x']]),c-b));st.push(s('Donc :',h(`x = ${x}`)));}
+  else{let a,c;do{a=NZ(-6,6);c=NZ(-6,6)}while(a===c);const b=NZ(-9,9);x=R(-6,6);const d=a*x+b-c*x;L=lin(a,b);Rr=lin(c,d);
+    const cx=poly([[Math.abs(c),'x']]),op=c>0?' - ':' + ';
+    st.push(s(`On rassemble les ${X} à gauche : on ${c>0?'enlève':'ajoute'} ${h(cx)} des deux côtés.`,h(`${L}${op}${cx} = ${Rr}${op}${cx}`)));
+    st.push(s('Ça donne :',h(`${lin(a-c,b)} = ${d}`)));
+    const[t,o]=rm(b);st.push(s(`Puis ${t} :`,h(`${poly([[a-c,'x']])} = ${d-b}`)));
+    if(a-c!==1)st.push(div(a-c,poly([[a-c,'x']]),d-b));
+    st.push(s('Donc :',h(`x = ${x}`)));}
+  return{ins:`Résous l'équation (trouve ${X})`,q:q||h(`${L} = ${Rr}`),kind:'num',ans:x,eq:[L,Rr],steps:st};
+},
+moins(){
+  const v=R(0,2),st=[],a=NZ(-6,6),b=NZ(-9,9);let src,ans;
+  const regle=`Le − devant la parenthèse change le signe de <b>chaque</b> terme à l'intérieur :`;
+  if(v===0){src=`-(${lin(a,b)})`;ans=lin(-a,-b);st.push(s(regle,h(`${src} = ${ans}`)));}
+  else if(v===1){const c=NZ(-9,9);src=`${c} - (${lin(a,b)})`;ans=poly([[-a,'x'],[c-b,'']]);
+    st.push(s(regle,h(`${src} = ${poly([[c,''],[-a,'x'],[-b,'']])}`)));
+    st.push(s('On regroupe les nombres entre eux :',h(`= ${ans}`)));}
+  else{let c;do c=NZ(-6,6);while(c===a);const d=NZ(-9,9);src=`(${lin(a,b)}) - (${lin(c,d)})`;ans=poly([[a-c,'x'],[b-d,'']]);
+    st.push(s(`La 1<sup>re</sup> parenthèse a un + invisible devant : on l'enlève sans rien changer. La 2<sup>e</sup> a un − : on change le signe de chacun de ses termes.`,h(`= ${poly([[a,'x'],[b,''],[-c,'x'],[-d,'']])}`)));
+    st.push(s(`On regroupe les ${X} ensemble et les nombres ensemble :`,h(`= ${ans}`)));}
+  return{ins:'Enlève les parenthèses et simplifie',q:h(src),kind:'expr',ans,src,vars:['x'],noP:1,steps:st};
+},
+dev(){
+  const v=R(0,2),st=[];let src,ans;
+  if(v===0){const k=NZ(-6,6,2),a=NZ(-5,5),b=NZ(-9,9);src=`${k}(${lin(a,b)})`;ans=poly([[k*a,'x'],[k*b,'']]);
+    st.push(s(`${N(k)} multiplie <b>chaque</b> terme de la parenthèse :`,h(`= ${pn(k)} * ${T(a,'x')} + ${pn(k)} * ${pn(b)}`)));
+    st.push(s('On calcule chaque produit (attention : − × − = +) :',h(`= ${ans}`)));}
+  else if(v===1){const a=pick([1,1,2,3]),c=pick([1,1,2]),b=NZ(-7,7),d=NZ(-7,7);src=`(${lin(a,b)})(${lin(c,d)})`;
+    ans=poly([[a*c,'x^2'],[a*d+b*c,'x'],[b*d,'']]);
+    st.push(s('Double distributivité : chaque terme de la 1<sup>re</sup> parenthèse multiplie chaque terme de la 2<sup>e</sup> :',h(`= ${T(a,'x')} * ${T(c,'x')} + ${T(a,'x')} * ${pn(d)} + ${pn(b)} * ${T(c,'x')} + ${pn(b)} * ${pn(d)}`)));
+    st.push(s('On calcule les 4 produits :',h(`= ${poly([[a*c,'x^2'],[a*d,'x'],[b*c,'x'],[b*d,'']])}`)));
+    st.push(s(`On regroupe les termes en ${X} :`,h(`= ${ans}`)));}
+  else{const m=NZ(-9,9),k=NZ(-6,6,2),a=NZ(-5,5),b=NZ(-9,9);src=`${m} ${k>0?'+':'-'} ${Math.abs(k)}(${lin(a,b)})`;ans=poly([[k*a,'x'],[m+k*b,'']]);
+    st.push(s(`On développe d'abord ${h(`${k}(${lin(a,b)})`)}. Le signe devant ${Math.abs(k)} fait partie du nombre qui multiplie :`,h(`= ${poly([[m,''],[k*a,'x'],[k*b,'']])}`)));
+    st.push(s('On regroupe les nombres entre eux :',h(`= ${ans}`)));}
+  return{ins:'Développe et simplifie',q:h(src),kind:'expr',ans,src,vars:['x'],noP:1,steps:st};
+},
+id(){
+  const v=R(0,4),st=[],k=pick([1,1,1,2,3]),a=R(1,9),A=kx(k),A2=k===1?'x^2':`(${A})^2`;let src,ans,ins='Développe',noP=1,needP=0;
+  const ab=`${h('A')} = ${h(A)} et ${h('B')} = ${a}`;
+  if(v<2){const sg=v===0?1:-1;src=`(${A} ${sg>0?'+':'-'} ${a})^2`;ans=poly([[k*k,'x^2'],[sg*2*k*a,'x'],[a*a,'']]);
+    st.push(s(`C'est ${h(sg>0?'(A + B)^2 = A^2 + 2AB + B^2':'(A - B)^2 = A^2 - 2AB + B^2')} avec ${ab} :`,h(`= ${A2} ${sg>0?'+':'-'} 2 * ${A} * ${a} + ${a}^2`)));
+    st.push(s('On calcule :',h(`= ${ans}`)));}
+  else if(v===2){src=pick([`(${A} + ${a})(${A} - ${a})`,`(${A} - ${a})(${A} + ${a})`]);ans=poly([[k*k,'x^2'],[-a*a,'']]);
+    st.push(s(`C'est ${h('(A + B)(A - B) = A^2 - B^2')} avec ${ab} :`,h(`= ${A2} - ${a}^2`)));
+    st.push(s('On calcule :',h(`= ${ans}`)));}
+  else if(v===3){src=poly([[k*k,'x^2'],[-a*a,'']]);ans=`(${A} - ${a})(${A} + ${a})`;ins='Factorise';noP=0;needP=1;
+    st.push(s(`On reconnaît ${h('A^2 - B^2')} : ${h(poly([[k*k,'x^2']]))} = ${h(A2)} et ${a*a} = ${h(`${a}^2`)}. Donc ${ab}.`));
+    st.push(s(`On utilise ${h('A^2 - B^2 = (A - B)(A + B)')} :`,h(`${src} = ${ans}`)));}
+  else{const sg=pick([1,-1]);src=poly([[k*k,'x^2'],[sg*2*k*a,'x'],[a*a,'']]);ans=`(${A} ${sg>0?'+':'-'} ${a})^2`;ins='Factorise';noP=0;needP=1;
+    st.push(s(`On reconnaît ${h(sg>0?'A^2 + 2AB + B^2':'A^2 - 2AB + B^2')} avec ${ab}. On vérifie le terme du milieu : ${h(`2 * ${A} * ${a} = ${poly([[2*k*a,'x']])}`)}.`));
+    st.push(s('Donc :',h(`${src} = ${ans}`)));}
+  return{ins,q:h(src),kind:'expr',ans,src,vars:['x'],noP,needP,steps:st};
+},
+isoler(){
+  const v=R(0,4),st=[];let q,ans,tg,vars,eq,ctx='';
+  if(v===0){const a=NZ(-6,6,2),b=NZ(-9,9),[t,o]=rm(b);tg='x';vars=['y'];eq=['y',lin(a,b)];q=h(`y = ${lin(a,b)}`);ans=`(y${o})/${pn(a)}`;
+    st.push(s(`Comme pour une équation : ${t}.`,h(`y${o} = ${poly([[a,'x']])}`)));
+    st.push(s(`Puis on divise les deux côtés par ${N(a)} :`,h('x = ')+F(`y${o}`,a)));}
+  else if(v===1){const a=R(2,6),b=NZ(-6,6),c=R(1,20),r=poly([[c,''],[-b,'y']]);tg='x';vars=['y'];eq=[poly([[a,'x'],[b,'y']]),String(c)];q=h(`${eq[0]} = ${c}`);ans=`(${r})/${a}`;
+    st.push(s(`On ${b>0?'enlève':'ajoute'} ${h(poly([[Math.abs(b),'y']]))} des deux côtés pour laisser ${h(poly([[a,'x']]))} seul :`,h(`${poly([[a,'x']])} = ${r}`)));
+    st.push(s(`On divise les deux côtés par ${a} :`,h('x = ')+F(r,a)));}
+  else if(v===2){tg=pick(['d','t']);vars=tg==='d'?['v','t']:['v','d'];eq=['v','d/t'];q=h('v = ')+F('d','t');ctx='Vitesse = distance ÷ temps.';
+    st.push(s(`${h('d')} est divisé par ${h('t')} : on multiplie les deux côtés par ${h('t')} :`,h('v * t = d')));
+    if(tg==='d'){ans='v*t';st.push(s('Donc :',h('d = v * t')))}
+    else{ans='d/v';st.push(s(`On veut ${h('t')} seul : on divise les deux côtés par ${h('v')} :`,h('t = ')+F('d','v')))}}
+  else if(v===3){tg='L';vars=['P','l'];eq=['P','2L + 2l'];q=h('P = 2L + 2l');ans='(P - 2l)/2';ctx='Périmètre d\'un rectangle de longueur <i>L</i> et de largeur <i>l</i>.';
+    st.push(s(`On enlève ${h('2l')} des deux côtés :`,h('P - 2l = 2L')));
+    st.push(s('On divise les deux côtés par 2 :',h('L = ')+F('P - 2l','2')));}
+  else{tg='h';vars=['A','b'];eq=['A','b*h/2'];q=h('A = ')+F('b * h','2');ans='2A/b';ctx='Aire d\'un triangle de base <i>b</i> et de hauteur <i>h</i>.';
+    st.push(s('On multiplie les deux côtés par 2 :',h('2A = b * h')));
+    st.push(s(`On divise les deux côtés par ${h('b')} :`,h('h = ')+F('2A','b')));}
+  return{ins:`Isole ${h(tg)} (écris ${h(tg)} = …)`+(ctx?` <span style="color:var(--mute);font-weight:400">${ctx}</span>`:''),q,kind:'expr',ans,tg,vars,eq,steps:st};
+},
+frac(){
+  const v=R(0,3),st=[];let q,ins,kind,ans,val,eq;
+  const irr=()=>{let a,b;do{a=R(1,9);b=R(2,9)}while(gcd(a,b)!==1);return[a,b]};
+  if(v===0){const[a,b]=irr(),k=R(2,9);ins='Simplifie la fraction au maximum';q=F(a*k,b*k);kind='frac';ans=[a,b];val=a/b;
+    st.push(s(`${a*k} = ${a} × ${k} et ${b*k} = ${b} × ${k} : le haut et le bas sont tous les deux dans la table de ${k}.`));
+    st.push(s(`On divise le haut <b>et</b> le bas par ${k}. La fraction garde la même valeur :`,F(`${a}*${k}`,`${b}*${k}`)+' = '+F(a,b)));}
+  else if(v===1){const[a,b]=irr(),k=R(2,9);ins='Complète (trouve le nombre manquant)';q=F(a,b)+' = '+F('?',b*k);kind='num';ans=a*k;
+    st.push(s(`En bas, on passe de ${b} à ${b*k} : on a multiplié par ${k}.`));
+    st.push(s(`Pour garder la même valeur, on multiplie aussi le haut par ${k} :`,F(`${a}*${k}`,`${b}*${k}`)+' = '+F(a*k,b*k)));}
+  else if(v===2){let a,b,c,d,sg,m,n;do{b=R(2,6);d=R(2,6);a=R(1,5);c=R(1,5);sg=pick([1,-1]);m=b*d/gcd(b,d);n=a*(m/b)+sg*c*(m/d)}while(b===d||n===0);
+    const g=gcd(n,m),op=sg>0?'+':'−',up=(x,y)=>m/y===1?F(x,y):F(`${x}*${m/y}`,`${y}*${m/y}`);
+    ins='Calcule et simplifie le résultat';q=F(a,b)+` ${op} `+F(c,d);kind='frac';ans=[n/g,m/g];val=n/m;
+    st.push(s(`Pour ${sg>0?'additionner':'soustraire'}, il faut le même dénominateur. On prend ${m} : on multiplie le haut et le bas de chaque fraction par le même nombre.`,up(a,b)+` ${op} `+up(c,d)));
+    st.push(s('Ça donne :',F(a*m/b,m)+` ${op} `+F(c*m/d,m)+' = '+F(n,m)));
+    if(g>1)st.push(s(`On simplifie par ${g} :`,F(n,m)+' = '+F(n/g,m/g)));}
+  else{const c=R(2,6),mm=R(1,4),a=c*mm,b=R(1,9),x=mm*b;ins=`Résous l'équation (trouve ${X})`;q=F('x',a)+' = '+F(b,c);kind='num';ans=x;eq=[`x/${a}`,`${b}/${c}`];
+    st.push(s(`${X} est divisé par ${a} : on multiplie les deux côtés par ${a} :`,h('x = ')+F(`${b}*${a}`,c)));
+    st.push(s('On calcule :',h('x = ')+F(b*a,c)+' = '+N(x)));}
+  return{ins,q,kind,ans,val,eq,steps:st};
+}
+};
+//FIN-LOGIQUE
+
+/* ---------- thèmes ---------- */
+const TH=[
+{id:'plus',n:'Ajouter des deux côtés',r:`<p>Pour faire disparaître un <b>+ 5</b>, on <b>enlève 5 des deux côtés</b>. Pour faire disparaître un <b>− 5</b>, on <b>ajoute 5 des deux côtés</b>.</p><div class="m">${h('x + 5 = 12')}</div><div class="m">${h('x + 5 - 5 = 12 - 5')}</div><div class="m">${h('x = 7')}</div><p>C'est pour ça qu'on dit qu'un terme « change de signe quand il change de côté ». Mais il vaut mieux écrire l'étape des deux côtés que d'appliquer le raccourci de tête.</p>`},
+{id:'fois',n:'Multiplier, diviser',r:`<p>Pour enlever un nombre qui <b>multiplie</b> ${X}, on <b>divise</b> les deux côtés par ce nombre, signe compris. Pour enlever une <b>division</b>, on <b>multiplie</b> les deux côtés.</p><div class="m">${h('-3x = 12')} &nbsp;→&nbsp; ${h('x = 12 ÷ (-3) = -4')}</div><p>Ordre à suivre : d'abord les + et les −, ensuite les × et les ÷.</p>`},
+{id:'moins',n:'Le − devant ( )',r:`<p>Un <b>−</b> juste devant une parenthèse change le signe de <b>chaque</b> terme à l'intérieur. Un <b>+</b> devant une parenthèse ne change rien.</p><div class="m">${h('-(2x - 3) = -2x + 3')}</div><div class="m">${h('5 - (x + 4) = 5 - x - 4')}</div><p>Erreur classique : ne changer que le premier terme.</p>`},
+{id:'dev',n:'Développer',r:`<p>Le nombre devant la parenthèse multiplie <b>chaque</b> terme :</p><div class="m">${h('k(a + b) = ka + kb')}</div><p>Avec deux parenthèses, chaque terme de la première multiplie chaque terme de la seconde (4 produits) :</p><div class="m">${h('(a + b)(c + d) = ac + ad + bc + bd')}</div><p>Règle des signes : + × + = +, − × − = +, + × − = −.</p>`},
+{id:'id',n:'Identités remarquables',r:`<div class="m">${h('(A + B)^2 = A^2 + 2AB + B^2')}</div><div class="m">${h('(A - B)^2 = A^2 - 2AB + B^2')}</div><div class="m">${h('(A + B)(A - B) = A^2 - B^2')}</div><p>Lues de gauche à droite, elles servent à <b>développer</b>. Lues de droite à gauche, elles servent à <b>factoriser</b>. Piège : ${h('(x + 3)^2')} n'est pas ${h('x^2 + 9')}, il manque le terme du milieu ${h('6x')}.</p>`},
+{id:'isoler',n:'Isoler une lettre',r:`<p>Même méthode qu'une équation, mais avec des lettres à la place des nombres :</p><p>1. On enlève ce qui est <b>ajouté</b> ou <b>soustrait</b> (des deux côtés).<br>2. On divise par ce qui <b>multiplie</b> la lettre cherchée (des deux côtés).</p><div class="m">${h('y = 3x + 2')} &nbsp;→&nbsp; ${h('y - 2 = 3x')} &nbsp;→&nbsp; ${h('x = ')}${F('y - 2','3')}</div>`},
+{id:'frac',n:'Fractions',r:`<p>On peut multiplier ou diviser <b>le haut et le bas</b> d'une fraction par le même nombre (pas 0) : la valeur ne change pas.</p><div class="m">${F(2,3)} = ${F('2*4','3*4')} = ${F(8,12)}</div><p>Ça sert à <b>simplifier</b> (on divise) et à mettre au <b>même dénominateur</b> (on multiplie) avant d'additionner. On n'additionne jamais les dénominateurs : ${F(1,2)} + ${F(1,3)} ≠ ${F(2,5)}.</p>`}
+];
+
+/* ---------- état ---------- */
+const $=i=>document.getElementById(i);
+let st={t:0,ex:null,k:0,done:false,ok:false,val:''};
+let score={};
+try{score=JSON.parse(localStorage.getItem('calc-lit-score')||'{}')||{}}catch(e){score={}}
+const save=()=>{try{localStorage.setItem('calc-lit-score',JSON.stringify(score))}catch(e){}};
+
+function tabs(){
+  $('tabs').innerHTML=TH.map((t,i)=>{const sc=score[t.id];return`<button type="button" data-i="${i}" aria-pressed="${i===st.t}">${i+1}. ${t.n}${sc&&sc[1]?`<small>${sc[0]}/${sc[1]}</small>`:''}</button>`}).join('');
+}
+function side(){
+  const t=TH[st.t],sc=score[t.id]||[0,0];
+  $('rt').textContent=t.n;$('rule').innerHTML=t.r;
+  $('sc').textContent=sc[1]?`${sc[0]} / ${sc[1]}`:'0';
+  $('scl').textContent=sc[1]?'réussis du premier coup':'Aucun exercice fait sur ce thème pour l\'instant.';
+  $('scb').style.width=sc[1]?(100*sc[0]/sc[1])+'%':'0';
+}
+function render(){
+  const e=st.ex;
+  $('ins').innerHTML=e.ins;$('q').innerHTML=e.q;
+  $('rep').value=st.val||'';
+  $('steps').innerHTML=e.steps.slice(0,st.k).map(x=>`<li>${x}</li>`).join('');
+  $('show').textContent=st.k===0?'Voir la correction':st.k<e.steps.length?'Étape suivante':'Correction complète';
+  $('show').disabled=st.k>=e.steps.length;
+  tabs();side();
+}
+function nouveau(){st.ex=G[TH[st.t].id]();st.k=0;st.done=false;st.ok=false;st.val='';$('fb').textContent='';$('fb').className='';render()}
+
+function verdict(e,txt){
+  const raw=txt.trim();if(!raw)return['ko','Écris ta réponse dans la case.'];
+  try{
+    if(e.kind==='num'){
+      const v=parse(raw.replace(/^\s*x\s*=/i,''))({});
+      if(near(v,e.ans))return['ok','Bravo, c\'est juste !'];
+      if(e.ans!==0&&near(v,-e.ans))return['ko','Presque : c\'est le bon nombre mais pas le bon signe. Regarde où le signe a changé.'];
+      return['ko','Pas encore. Reprends ton calcul ou regarde la correction étape par étape.'];
+    }
+    if(e.kind==='frac'){
+      const m=raw.replace(/[−–]/g,'-').replace(/\s/g,'').match(/^(-?\d+)(?:\/(\d+))?$/);
+      if(!m)return['ko','Écris une fraction comme 3/4 (ou un nombre entier).'];
+      const n=+m[1],d=m[2]?+m[2]:1;if(!d)return['ko','On ne peut pas diviser par 0.'];
+      if(!near(n/d,e.ans[0]/e.ans[1]))return['ko','Pas encore. Reprends ton calcul ou regarde la correction étape par étape.'];
+      if(gcd(n,d)!==1)return['mid','C\'est la bonne valeur, mais on peut encore simplifier.'];
+      return['ok','Bravo, c\'est juste !'];
+    }
+    let z=raw;if(e.tg)z=z.replace(new RegExp('^\\s*'+e.tg+'\\s*='),'');
+    else z=z.replace(/^\s*=/,'');
+    const f=parse(z),g=parse(e.ans);
+    if(!same(f,g,e.vars))return['ko','Pas encore. Reprends ton calcul ou regarde la correction étape par étape.'];
+    if(e.noP&&/[()]/.test(z))return['mid','C\'est égal, mais il reste des parenthèses : il faut les enlever.'];
+    if(e.needP&&!/\(/.test(z))return['mid','C\'est égal, mais ce n\'est pas factorisé : on veut un produit avec des parenthèses.'];
+    if(e.tg&&new RegExp(e.tg).test(z))return['ko',`Il reste du ${e.tg} dans ta réponse : il doit être tout seul d'un côté.`];
+    return['ok','Bravo, c\'est juste !'];
+  }catch(err){
+    if(err&&err.lettre)return['ko',`Je ne m'attendais pas à la lettre « ${err.lettre} » ici.`];
+    return['ko','Je n\'ai pas compris l\'écriture. Exemple : 3x^2 - 2x + 1 ou (y + 6)/3'];
+  }
+}
+function check(){
+  st.val=$('rep').value;const[c,m]=verdict(st.ex,st.val);
+  $('fb').textContent=m;$('fb').className=c==='ok'?'ok':'ko';
+  if(c==='mid')return;
+  if(!st.done){st.done=true;const id=TH[st.t].id,sc=score[id]||[0,0];sc[1]++;if(c==='ok'&&st.k===0)sc[0]++;score[id]=sc;save();tabs();side()}
+  if(c==='ok')st.ok=true;
+}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.t=+b.dataset.i;nouveau()});
+$('check').addEventListener('click',check);
+$('rep').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}});
+$('rep').addEventListener('input',()=>{st.val=$('rep').value});
+$('show').addEventListener('click',()=>{if(st.k<st.ex.steps.length){st.k++;render();$('steps').lastElementChild?.scrollIntoView({block:'nearest'})}});
+$('next').addEventListener('click',()=>{nouveau();$('rep').focus()});
+$('reset').addEventListener('click',()=>{delete score[TH[st.t].id];save();tabs();side()});
+const K=['x','y','²','(',')','/','−','+'];
+$('keys').innerHTML=K.map(k=>`<button type="button" data-k="${k}" aria-label="Insérer ${k}">${k==='x'||k==='y'?`<i>${k}</i>`:k}</button>`).join('');
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=$('rep'),k=b.dataset.k==='−'?'-':b.dataset.k,a=r.selectionStart??r.value.length,z=r.selectionEnd??a;r.value=r.value.slice(0,a)+k+r.value.slice(z);r.focus();r.setSelectionRange(a+k.length,a+k.length);st.val=r.value});
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({t:st.t,ex:st.ex,k:st.k,done:st.done,ok:st.ok,val:$('rep').value}));
+const start=d=>{if(d&&d.ex&&TH[d.t]){st={...st,...d};render()}else nouveau()};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
