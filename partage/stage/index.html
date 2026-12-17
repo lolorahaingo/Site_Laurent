@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stage radar et espace</title>
+<meta name="claude:search" content="Programme de stage de 5 jours pour un élève de troisième, sur les radars de contrôle aérien, l'effet Doppler, les dérivées, le suivi d'avions, la chute libre et les orbites. Chaque jour propose des simulations interactives avec curseurs, des exercices corrigés automatiquement appliqués à des systèmes civils réels (radars, satellites), des vidéos et une fenêtre de code Python qui s'exécute dans le navigateur et trace les résultats. Style fiche technique d'ingénieur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b1020,#e8ecf8);--mute:light-dark(#566079,#9aa4bf);--pale:light-dark(#eef2ff,#141a30);--rule:light-dark(#d8def0,#242c4a);--cob:light-dark(#1240e0,#6f8cff);--hot:light-dark(#e0400b,#ff7a45);--ok:light-dark(#1240e0,#8fa6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,select{font:600 15px Inter,sans-serif;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
+a{color:var(--cob)}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.strip{background:#1240e0;color:#fff}
+.strip h1{font-size:clamp(30px,4.6vw,50px);max-width:20ch}
+.strip p{max-width:66ch;margin:.7em 0 0;opacity:.95}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:clamp(18px,3vw,30px)}
+@media(max-width:820px){.days{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.days a{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:12px 14px;min-height:44px}
+.days a[aria-current=page]{background:#fff;color:#0b1020}
+.days b{display:block;font:600 13px Inter,sans-serif;opacity:.8}
+.days span{display:block;font:600 17px/1.2 "Space Grotesk",sans-serif;margin:4px 0 8px}
+.days i{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
+.days i u{display:block;height:100%;width:0;background:#ffcf33}
+.days a[aria-current=page] i{background:#d8def0}.days a[aria-current=page] i u{background:#1240e0}
+</style>
+<header class="strip band"><div class="wrap">
+<h1>Stage : l'ingénieur radar et espace</h1>
+<p>Cinq jours pour découvrir le métier : mesurer avec des ondes, calculer des vitesses, suivre des avions, simuler des trajectoires et évaluer si un calcul est fiable. Chaque jour mélange simulations, exercices sur de vrais systèmes, vidéos et un peu de code Python.</p>
+<nav class="days" id="days" aria-label="Jours du stage"></nav>
+</div></header>
+
+<style>
+main section.day>.head{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-bottom:clamp(20px,3vw,32px)}
+@media(max-width:820px){main section.day>.head{grid-template-columns:minmax(0,1fr)}}
+.head h2{font-size:clamp(30px,4.4vw,46px)}
+.head .lead{font-size:17px;max-width:62ch;margin:.6em 0 0}
+.notion{background:var(--pale);border-radius:14px;padding:16px 18px}
+.notion h3{font-size:18px;margin-bottom:6px}.notion p{margin:0;font-size:15px}
+.mod{border-top:2px solid var(--ink);padding-top:18px;margin-top:clamp(26px,4vw,44px)}
+.mod>h3{font-size:clamp(22px,2.8vw,28px);margin-bottom:6px}
+.mod>.kick{color:var(--mute);font-weight:600;font-size:14px;margin:0 0 4px}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:12px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols p{margin:0 0 12px}
+.formula{font:600 clamp(18px,2.4vw,22px) "Space Grotesk",sans-serif;background:var(--pale);border-radius:10px;padding:10px 14px;display:inline-block;margin:4px 0 12px}
+.sim{border:1px solid var(--rule);border-radius:14px;padding:14px;background:var(--bg)}
+.sim canvas{display:block;width:100%;border-radius:10px;background:var(--pale);touch-action:manipulation}
+.ctl{display:grid;gap:4px;margin-top:12px}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:14px}
+.ctl output{font:600 15px "Space Grotesk",sans-serif;color:var(--cob)}
+input[type=range]{width:100%;height:36px;accent-color:var(--cob);margin:0}
+.read{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:10px}
+.read div span{display:block;font-size:13px;color:var(--mute)}
+.read div b{font:700 22px "Space Grotesk",sans-serif}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg)}
+.btn.pri{background:var(--cob);border-color:var(--cob);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.say{font-weight:600;margin:10px 0 0;min-height:1.6em}
+.say.good{color:var(--ok)}.say.bad{color:var(--hot)}
+.thales{border-left:4px solid var(--cob);padding:2px 0 2px 14px;margin:14px 0}
+.thales b{color:var(--cob)}
+</style>
+
+<style>
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}
+.ex{border:1px solid var(--rule);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.ex.done{border-color:var(--cob);box-shadow:inset 0 0 0 1px var(--cob)}
+.ex .tag{font-size:12px;font-weight:700;color:var(--mute)}
+.ex.th .tag{color:var(--cob)}
+.ex p{margin:0}
+.ex .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ex input{flex:1 1 120px;font:500 16px Inter,sans-serif;min-height:44px;padding:0 12px;border:2px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+.ex .unit{color:var(--mute);font-weight:600}
+.ex .fb{margin:0;font-weight:600;font-size:15px;min-height:1.4em}
+.ex .fb.good{color:var(--ok)}.ex .fb.bad{color:var(--hot)}
+.ex details{font-size:15px}.ex summary{cursor:pointer;color:var(--mute);font-weight:600;min-height:32px}
+</style>
+
+<style>
+.py{border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin-top:16px}
+.py .top{background:var(--ink);color:var(--bg);padding:10px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.py .top h4{font-size:17px}
+.py .body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media(max-width:900px){.py .body{grid-template-columns:minmax(0,1fr)}}
+.py .ed{padding:12px;border-right:1px solid var(--rule)}
+.py .task{font-size:15px;margin:0 0 10px}
+.py textarea{width:100%;min-height:320px;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;border:1px solid var(--rule);border-radius:8px;padding:10px;background:var(--pale);color:var(--ink);resize:vertical;tab-size:4;white-space:pre;overflow:auto}
+.py .out{padding:12px;display:flex;flex-direction:column;gap:10px}
+.py canvas{width:100%;height:300px;background:var(--pale);border-radius:8px;display:block}
+.py pre{margin:0;background:var(--pale);border-radius:8px;padding:10px;min-height:80px;max-height:220px;overflow:auto;font:13px/1.45 "JetBrains Mono",monospace;white-space:pre-wrap}
+.py pre.err{color:var(--hot)}
+.py .st{font-size:13px;color:var(--mute)}
+</style>
+
+<style>
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:14px}
+.vids a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-radius:12px;padding:12px;min-height:44px}
+.vids a:hover{border-color:var(--cob)}
+.vids .ic{flex:none;width:36px;height:36px;border-radius:50%;background:var(--cob);display:grid;place-items:center}
+.vids .ic svg{width:14px;height:14px;fill:#fff;margin-left:2px}
+.vids .ic.doc{background:var(--ink)}
+.vids b{display:block;font-size:15px;line-height:1.3}.vids small{color:var(--mute);font-size:13px}
+.pause{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,2.6vw,30px);align-items:center;background:var(--pale);border-radius:16px;padding:clamp(14px,2.4vw,24px);margin-top:clamp(26px,4vw,44px)}
+@media(max-width:820px){.pause{grid-template-columns:minmax(0,1fr)}}
+.pause h3{font-size:clamp(20px,2.4vw,24px);margin:2px 0 8px}.pause p{margin:0 0 8px}.pause .kick{color:var(--cob);font-weight:700;font-size:14px}
+.pause .src{color:var(--mute);font-size:14px}
+.pv .play{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#0b1020 center/cover no-repeat;overflow:hidden}
+.pv .play::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.55))}
+.pv .play span{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:#1240e0;display:grid;place-items:center;z-index:1;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.pv .play span svg{width:26px;height:26px;fill:#fff;margin-left:5px}
+.pv .play em{position:absolute;left:14px;right:14px;bottom:12px;color:#fff;font:600 15px Inter,sans-serif;font-style:normal;text-align:left;z-index:1}
+.pv iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.pv a.yt{display:inline-block;margin-top:8px;font-size:14px;font-weight:600}
+.seen[aria-pressed=true]{background:var(--cob);border-color:var(--cob);color:#fff}
+.fin{background:var(--pale);border-radius:14px;padding:16px 18px;margin-top:clamp(26px,4vw,44px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+.fin p{margin:0;max-width:60ch}
+</style>
+
+<main class="band"><div class="wrap">
+
+<!-- ================= JOUR 1 ================= -->
+<section class="day" id="s-1">
+<div class="head">
+<div><h2>Jour 1 · Voir avec des ondes : le radar</h2>
+<p class="lead">Un radar envoie une onde radio, attend l'écho renvoyé par l'avion, et mesure le temps. Avec la vitesse de la lumière, ce temps donne la distance. Aujourd'hui tu vas calculer comme le fait un radar de contrôle aérien.</p></div>
+<div class="notion"><h3>Notion d'ingénieur : les ordres de grandeur</h3><p>Un ingénieur vérifie toujours que son résultat a un sens : un écho radar revient en quelques <b>microsecondes</b> (millionièmes de seconde), un avion est à quelques dizaines ou centaines de <b>kilomètres</b>. Si tu trouves 3 mètres ou 3 millions de km, il y a une erreur d'unité.</p></div>
+</div>
+
+<div class="mod"><p class="kick">Module 1.1 · 1 h</p><h3>Un aller-retour à la vitesse de la lumière</h3>
+<div class="cols">
+<div>
+<p>L'onde radar voyage à la vitesse de la lumière : <b>c = 300 000 km/s</b>, soit 3 × 10<sup>8</sup> m/s. Elle fait l'aller jusqu'à l'avion puis le retour. Le radar mesure le temps total <b>t</b> de l'aller-retour, donc la distance vaut :</p>
+<div class="formula">d = c × t ÷ 2</div>
+<p>On divise par 2 parce que l'onde a parcouru deux fois la distance. Règle pratique : <b>1 microseconde d'aller-retour = 150 mètres</b>.</p>
+<div class="thales"><b>Chez Thales :</b> le radar de contrôle d'approche STAR NG surveille les avions autour des aéroports jusqu'à 60 à 100 milles nautiques (1 mille nautique = 1,852 km). Thales indique que 2 avions sur 3 dans le monde décollent et atterrissent avec sa technologie.</div>
+</div>
+<div class="sim"><canvas id="cvPulse" height="190" aria-label="Animation d'une impulsion radar allant vers un avion et revenant"></canvas>
+<div class="ctl"><label for="slPulse">Distance de l'avion <output id="oPulse"></output></label><input type="range" id="slPulse" min="5" max="300" value="120"></div>
+<div class="btns"><button class="btn pri" id="btPulse" type="button">Émettre une impulsion</button></div>
+<div class="read"><div><span>Temps aller-retour</span><b id="rPulseT">–</b></div><div><span>Distance calculée</span><b id="rPulseD">–</b></div></div>
+</div>
+</div>
+<div class="exs" data-set="j1a"></div>
+</div>
+
+<aside class="pause"><div class="pv" data-yt="c1vVgIL7dUE" data-title="Le radar : principe de fonctionnement et portée maximale"></div><div class="pt"><p class="kick">Pause vidéo · après le module 1.1</p><h3>Le radar : principe de fonctionnement et portée maximale</h3><p>Une explication en vidéo de ce que tu viens de calculer : comment le radar mesure une distance avec un écho, et ce qui limite jusqu'où il peut voir. Elle prépare aussi le module 1.3.</p><p class="src">Vidéo YouTube</p><button class="btn seen" type="button" data-seen="c1vVgIL7dUE">J'ai regardé</button></div></aside>
+
+<div class="mod"><p class="kick">Module 1.2 · 1 h 30</p><h3>À toi l'écran radar</h3>
+<div class="cols">
+<div>
+<p>Voici un écran radar comme celui d'un contrôleur aérien. Le faisceau tourne et fait apparaître les échos des avions. Les cercles sont tous les 50 km.</p>
+<p><b>Mission :</b> touche un avion. Le radar te donne le temps de son écho. Calcule sa distance et tape-la. Chaque bonne réponse affiche la distance sur l'écran. Objectif : identifier les 5 avions.</p>
+<div class="thales"><b>Chez Thales :</b> l'antenne du STAR NG tourne à 10, 12 ou 15 tours par minute. À 15 tours par minute, chaque avion est « revu » toutes les 4 secondes, comme ici.</div>
+</div>
+<div class="sim"><canvas id="cvPPI" height="360" aria-label="Écran radar avec des avions à identifier"></canvas>
+<div id="ppiAsk" hidden><p class="say" id="ppiQ"></p><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><input id="ppiIn" type="text" inputmode="decimal" aria-label="Distance en km" placeholder="distance en km" style="flex:1 1 120px;font:500 16px Inter;min-height:44px;padding:0 12px;border:2px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)"><button class="btn pri" id="ppiOk" type="button">Vérifier</button></div></div>
+<p class="say" id="ppiSay">Touche un avion sur l'écran.</p>
+<div class="read"><div><span>Avions identifiés</span><b id="ppiScore">0 / 5</b></div></div>
+</div>
+</div>
+</div>
+
+<aside class="pause"><div class="pv" data-yt="Hc0I8kUCNIw" data-title="De l'avion à l'écran : la chaîne radar du contrôle aérien"></div><div class="pt"><p class="kick">Pause vidéo · culture générale</p><h3>De l'avion à l'écran : la chaîne radar du contrôle aérien</h3><p>Un petit retour dans le passé : comment l'écho d'un avion devenait un point sur l'écran du contrôleur aérien civil dans les années 1990. Compare avec l'écran que tu viens de manipuler.</p><p class="src">Vidéo YouTube</p><button class="btn seen" type="button" data-seen="Hc0I8kUCNIw">J'ai regardé</button></div></aside>
+
+<div class="mod"><p class="kick">Module 1.3 · 1 h</p><h3>Jusqu'où voit un radar ? La Terre est ronde</h3>
+<div class="cols">
+<div>
+<p>Les ondes radar vont tout droit, mais la Terre est courbe. Au-delà d'une certaine distance, un avion qui vole bas passe <b>sous l'horizon</b> : le radar ne le voit plus, même s'il est très puissant. L'atmosphère courbe un peu les ondes, ce qui donne cette formule d'ingénieur (hauteurs en mètres, distance en km) :</p>
+<div class="formula">d<sub>max</sub> ≈ 4,12 × (√h<sub>radar</sub> + √h<sub>avion</sub>)</div>
+<p>Autre limite : l'écho faiblit très vite avec la distance. Si l'avion est 2 fois plus loin, l'écho est <b>2<sup>4</sup> = 16 fois</b> plus faible (loi en 1/d<sup>4</sup>).</p>
+</div>
+<div class="sim"><canvas id="cvHor" height="240" aria-label="Coupe de la Terre courbe avec un radar et un avion"></canvas>
+<div class="ctl"><label for="slHr">Hauteur de l'antenne <output id="oHr"></output></label><input type="range" id="slHr" min="5" max="60" value="20">
+<label for="slHa">Altitude de l'avion <output id="oHa"></output></label><input type="range" id="slHa" min="50" max="12000" step="50" value="3000">
+<label for="slHd">Distance de l'avion <output id="oHd"></output></label><input type="range" id="slHd" min="10" max="500" value="200"></div>
+<p class="say" id="horSay"></p>
+</div>
+</div>
+<div class="exs" data-set="j1b"></div>
+</div>
+
+<div class="mod"><p class="kick">Module 1.4 · 1 h · Python</p><h3>Ton premier programme radar</h3>
+<p>Un vrai logiciel radar fait ce calcul des milliers de fois par seconde. Écris-le en Python : le programme s'exécute directement dans ton navigateur et trace le résultat.</p>
+<div class="py" data-py="j1"></div>
+</div>
+
+<div class="mod"><p class="kick">Pour aller plus loin, si tu as fini en avance</p><h3>Lectures du jour 1</h3><div class="vids" data-vids="j1"></div></div>
+</section>
+
+<!-- ================= JOUR 2 ================= -->
+<section class="day" id="s-2" hidden>
+<div class="head">
+<div><h2>Jour 2 · Mesurer une vitesse : Doppler et dérivée</h2>
+<p class="lead">Le radar ne mesure pas que la distance : grâce à l'effet Doppler, il mesure aussi la vitesse. Et la vitesse, en maths, c'est une <b>dérivée</b>. Aujourd'hui tu relies la physique des ondes et les maths du lycée.</p></div>
+<div class="notion"><h3>Notion d'ingénieur : le modèle</h3><p>Un modèle est une formule simple qui décrit le réel « assez bien ». La position d'un avion qui accélère sur la piste peut se modéliser par x(t) = t². Le modèle n'est pas parfait, mais il permet de calculer et de prévoir.</p></div>
+</div>
+
+<div class="mod"><p class="kick">Module 2.1 · 45 min</p><h3>L'effet Doppler : la sirène qui change de note</h3>
+<div class="cols">
+<div>
+<p>Quand une ambulance s'approche, sa sirène paraît plus aiguë ; quand elle s'éloigne, plus grave. La source « rattrape » ses propres ondes devant elle, qui se serrent : leur <b>fréquence</b> augmente. Derrière, les ondes s'étalent : la fréquence baisse.</p>
+<p>Bouge le curseur : plus la source va vite, plus les ondes se tassent devant elle.</p>
+</div>
+<div class="sim"><canvas id="cvDop" height="230" aria-label="Ondes émises par une source en mouvement"></canvas>
+<div class="ctl"><label for="slDop">Vitesse de la source <output id="oDop"></output></label><input type="range" id="slDop" min="0" max="90" value="40"></div>
+<div class="read"><div><span>Fréquence perçue devant</span><b id="rDopF">–</b></div><div><span>Fréquence perçue derrière</span><b id="rDopB">–</b></div></div>
+</div>
+</div>
+</div>
+
+<aside class="pause"><div class="pv" data-yt="Ki86Apbro40" data-title="L'effet Doppler expliqué visuellement"></div><div class="pt"><p class="kick">Pause vidéo · après le module 2.1</p><h3>L'effet Doppler expliqué visuellement</h3><p>Une explication courte et très visuelle du même phénomène que dans la simulation, avec en bonus son application à la lumière des étoiles.</p><p class="src">Vidéo YouTube · ScienceClic</p><button class="btn seen" type="button" data-seen="Ki86Apbro40">J'ai regardé</button></div></aside>
+
+<div class="mod"><p class="kick">Module 2.2 · 1 h</p><h3>Le radar Doppler : la vitesse d'un avion</h3>
+<div class="cols">
+<div>
+<p>Le radar émet à une fréquence <b>f<sub>0</sub></b>. L'écho d'un avion qui s'approche à la vitesse <b>v</b> revient avec une fréquence un tout petit peu plus haute. Ce décalage vaut :</p>
+<div class="formula">Δf = 2 × v × f<sub>0</sub> ÷ c</div>
+<p>C'est le même principe que les radars de vitesse sur la route, appliqué à un avion.</p>
+<div class="thales"><b>Chez Thales :</b> le STAR NG émet dans la bande S, entre 2 700 et 2 900 MHz. On prendra f<sub>0</sub> = 2,8 GHz = 2,8 × 10<sup>9</sup> Hz.</div>
+</div>
+<div class="sim">
+<div class="ctl"><label for="slDv">Vitesse de l'avion vers le radar <output id="oDv"></output></label><input type="range" id="slDv" min="0" max="300" value="230"></div>
+<div class="read"><div><span>Vitesse</span><b id="rDvK">–</b></div><div><span>Décalage Doppler Δf</span><b id="rDvF">–</b></div><div><span>Δf / f<sub>0</sub></span><b id="rDvR">–</b></div></div>
+<p style="margin:10px 0 0;font-size:15px">Le décalage est minuscule : quelques milliers de hertz sur 2,8 milliards. L'électronique du radar doit être extrêmement précise pour le mesurer.</p>
+</div>
+</div>
+<div class="exs" data-set="j2a"></div>
+</div>
+
+<aside class="pause"><div class="pv" data-yt="HH47ycghGqg" data-title="Radar et effet Doppler : mesurer une vitesse"></div><div class="pt"><p class="kick">Pause vidéo · après le module 2.2</p><h3>Radar et effet Doppler : mesurer une vitesse</h3><p>Comment un radar utilise l'effet Doppler pour mesurer la vitesse d'un véhicule. Le principe est exactement celui que tu viens d'appliquer à un avion.</p><p class="src">Vidéo YouTube</p><button class="btn seen" type="button" data-seen="HH47ycghGqg">J'ai regardé</button></div></aside>
+
+<div class="mod"><p class="kick">Module 2.3 · 1 h 30</p><h3>La dérivée, c'est la vitesse</h3>
+<div class="cols">
+<div>
+<p>Un avion accélère sur la piste. Sa position (en mètres) au temps t (en secondes) est x(t) = t². La <b>vitesse moyenne</b> entre deux instants est la pente de la droite qui relie deux points de la courbe (la <b>sécante</b>).</p>
+<p>Réduis Δt : la sécante se rapproche de la <b>tangente</b>. Sa pente est la <b>vitesse instantanée</b>, qu'on appelle le <b>nombre dérivé</b> x'(t). Pour x(t) = t², on trouve x'(t) = 2t.</p>
+<div class="formula">v<sub>moy</sub> = (x(t+Δt) − x(t)) ÷ Δt</div>
+</div>
+<div class="sim"><canvas id="cvDer" height="260" aria-label="Courbe de la position avec sécante et tangente"></canvas>
+<div class="ctl"><label for="slT0">Instant t <output id="oT0"></output></label><input type="range" id="slT0" min="2" max="34" step="0.5" value="15">
+<label for="slDt">Intervalle Δt <output id="oDt"></output></label><input type="range" id="slDt" min="0.1" max="12" step="0.1" value="8"></div>
+<div class="read"><div><span>Vitesse moyenne (sécante)</span><b id="rDerM">–</b></div><div><span>Vitesse instantanée (tangente)</span><b id="rDerI">–</b></div></div>
+</div>
+</div>
+<div class="exs" data-set="j2b"></div>
+</div>
+
+<aside class="pause"><div class="pv" data-yt="0jhxK55jONs" data-title="Le coefficient directeur d'une tangente"></div><div class="pt"><p class="kick">Pause vidéo · après le module 2.3</p><h3>Le coefficient directeur d'une tangente</h3><p>Un professeur de maths montre comment trouver la pente de la tangente, c'est-à-dire le nombre dérivé. C'est la méthode du lycée pour ce que tu as vu avec la sécante.</p><p class="src">Vidéo YouTube · Yvan Monka (maths-et-tiques)</p><button class="btn seen" type="button" data-seen="0jhxK55jONs">J'ai regardé</button></div></aside>
+
+<div class="mod"><p class="kick">Module 2.4 · 1 h · Python</p><h3>Calculer une dérivée avec un ordinateur</h3>
+<p>Un ordinateur ne connaît pas la formule de la dérivée : il calcule la pente entre deux points très proches. C'est la <b>dérivée numérique</b>, utilisée partout en ingénierie.</p>
+<div class="py" data-py="j2"></div>
+</div>
+
+<div class="mod"><p class="kick">Pour aller plus loin, si tu as fini en avance</p><h3>Lectures du jour 2</h3><div class="vids" data-vids="j2"></div></div>
+</section>
+
+<!-- ================= JOUR 3 ================= -->
+<section class="day" id="s-3" hidden>
+<div class="head">
+<div><h2>Jour 3 · Suivre un avion : mesures, bruit et performance</h2>
+<p class="lead">Chaque mesure radar a une petite erreur. Le logiciel de suivi (le « pistage ») combine plusieurs mesures pour estimer la vitesse et la direction de l'avion. Aujourd'hui tu vas voir comment, et surtout comment <b>évaluer la performance</b> d'un algorithme.</p></div>
+<div class="notion"><h3>Notion d'ingénieur : la performance statistique</h3><p>Un algorithme n'est pas juste « bon » ou « mauvais ». On le teste des milliers de fois avec des erreurs au hasard (méthode de <b>Monte-Carlo</b>) et on regarde son erreur moyenne. C'est exactement ce que font les ingénieurs avant de livrer un système.</p></div>
+</div>
+
+<div class="mod"><p class="kick">Module 3.1 · 1 h</p><h3>Vitesse et cap à partir de deux plots radar</h3>
+<div class="cols">
+<div>
+<p>À chaque tour d'antenne, le radar donne un <b>plot</b> : la position (x, y) de l'avion. Avec deux plots espacés de Δt secondes, on calcule le déplacement avec le <b>théorème de Pythagore</b>, puis la vitesse.</p>
+<div class="formula">v = √(Δx² + Δy²) ÷ Δt</div>
+<p>Le <b>cap</b> est l'angle de la trajectoire par rapport au nord (axe y), mesuré dans le sens des aiguilles d'une montre : tan(cap) = Δx ÷ Δy. C'est de la trigonométrie de 3<sup>e</sup>.</p>
+<div class="thales"><b>Chez Thales :</b> le radar secondaire RSM NG peut suivre jusqu'à 2 000 pistes par tour d'antenne et voit jusqu'à 256 milles nautiques.</div>
+</div>
+<div class="sim"><canvas id="cvPlots" height="260" aria-label="Deux plots radar et le vecteur déplacement"></canvas>
+<div class="btns"><button class="btn" id="btPlots" type="button">Nouveaux plots</button></div>
+<p class="say" id="plotsTxt"></p>
+<div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><input id="plotsIn" type="text" inputmode="decimal" aria-label="Vitesse en m/s" placeholder="vitesse en m/s" style="flex:1 1 120px;font:500 16px Inter;min-height:44px;padding:0 12px;border:2px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)"><button class="btn pri" id="plotsOk" type="button">Vérifier</button></div>
+<p class="say" id="plotsSay"></p>
+</div>
+</div>
+<div class="exs" data-set="j3a"></div>
+</div>
+
+<aside class="pause"><div class="pv" data-yt="Iizu6tbpgZU" data-title="Une journée dans un centre de contrôle aérien"></div><div class="pt"><p class="kick">Pause vidéo · culture générale</p><h3>Une journée dans un centre de contrôle aérien</h3><p>Visite des coulisses d'un vrai centre de contrôle, de la salle d'approche à la tour. Regarde les écrans radar : ce sont des pistes comme celles que tu viens de calculer.</p><p class="src">Vidéo YouTube</p><button class="btn seen" type="button" data-seen="Iizu6tbpgZU">J'ai regardé</button></div></aside>
+
+<div class="mod"><p class="kick">Module 3.2 · 1 h 30</p><h3>Le bruit de mesure et la méthode de Monte-Carlo</h3>
+<div class="cols">
+<div>
+<p>Ici, un avion vole en ligne droite à <b>250 m/s</b>. Le radar mesure sa position toutes les 4 s, avec une erreur au hasard. Deux algorithmes estiment la vitesse :</p>
+<p><b>A.</b> avec les 2 derniers plots seulement ; <b>B.</b> avec une droite moyenne qui passe au mieux par les N derniers plots.</p>
+<p>Lance 1 000 essais : l'histogramme montre la répartition des erreurs. Plus il est étroit, plus l'algorithme est <b>précis</b>. Essaie de trouver les réglages qui donnent la meilleure performance.</p>
+</div>
+<div class="sim"><canvas id="cvTrk" height="230" aria-label="Plots radar bruités et trajectoire estimée"></canvas>
+<div class="ctl"><label for="slSig">Erreur de mesure (écart-type) <output id="oSig"></output></label><input type="range" id="slSig" min="0" max="400" step="10" value="150">
+<label for="slN">Nombre de plots utilisés par B <output id="oN"></output></label><input type="range" id="slN" min="3" max="12" value="6"></div>
+<div class="btns"><button class="btn" id="btTrk1" type="button">Un nouvel essai</button><button class="btn pri" id="btTrkMC" type="button">Lancer 1 000 essais</button></div>
+<div class="read"><div><span>Vitesse estimée A</span><b id="rTrkA">–</b></div><div><span>Vitesse estimée B</span><b id="rTrkB">–</b></div></div>
+<div id="hist" style="margin-top:10px"></div>
+</div>
+</div>
+<div class="exs" data-set="j3b"></div>
+</div>
+
+<aside class="pause"><div class="pv" data-yt="GXRq24ZEkJA" data-title="La méthode de Monte-Carlo pour calculer π"></div><div class="pt"><p class="kick">Pause vidéo · avant de coder</p><h3>La méthode de Monte-Carlo pour calculer π</h3><p>La même idée que ton test de performance, appliquée à un autre problème : en tirant des points au hasard, on peut retrouver le nombre π. Le hasard devient un outil de calcul.</p><p class="src">Vidéo YouTube</p><button class="btn seen" type="button" data-seen="GXRq24ZEkJA">J'ai regardé</button></div></aside>
+
+<div class="mod"><p class="kick">Module 3.3 · 1 h 30 · Python</p><h3>Programme ton propre test de performance</h3>
+<p>À ton tour de coder un test de Monte-Carlo : générer des mesures bruitées, estimer la vitesse, répéter et mesurer l'erreur moyenne.</p>
+<div class="py" data-py="j3"></div>
+</div>
+
+<div class="mod"><p class="kick">Pour aller plus loin, si tu as fini en avance</p><h3>Lectures du jour 3</h3><div class="vids" data-vids="j3"></div></div>
+</section>
+
+<!-- ================= JOUR 4 ================= -->
+<section class="day" id="s-4" hidden>
+<div class="head">
+<div><h2>Jour 4 · Contrôle aérien et simulation pas à pas</h2>
+<p class="lead">Le matin, tu prends la place d'un contrôleur aérien : prévoir les trajectoires et empêcher deux avions de se rapprocher. L'après-midi, tu simules la chute record de Felix Baumgartner depuis 39 km d'altitude, avec la méthode qu'utilisent les ingénieurs pour simuler presque tout.</p></div>
+<div class="notion"><h3>Notion d'ingénieur : la simulation numérique</h3><p>Quand une formule ne suffit plus (l'air freine de plus en plus, sa densité change avec l'altitude…), on avance <b>pas à pas</b> dans le temps : on calcule l'accélération, on met à jour la vitesse, puis la position, et on recommence. C'est la <b>méthode d'Euler</b>.</p></div>
+</div>
+
+<aside class="pause"><div class="pv" data-yt="oiGZ9KV-jY0" data-title="Une journée avec un contrôleur aérien"></div><div class="pt"><p class="kick">Pause vidéo · pour commencer la journée</p><h3>Une journée avec un contrôleur aérien</h3><p>Le métier que tu vas jouer ce matin, filmé à la tour de contrôle d'Orly : comment un contrôleur de la DGAC gère les avions.</p><p class="src">Vidéo YouTube · Ludovic B</p><button class="btn seen" type="button" data-seen="oiGZ9KV-jY0">J'ai regardé</button></div></aside>
+
+<div class="mod"><p class="kick">Module 4.1 · 1 h 30</p><h3>Le jeu du contrôleur : éviter le conflit</h3>
+<div class="cols">
+<div>
+<p>Deux avions volent au même niveau. Le logiciel prolonge leurs trajectoires et calcule la <b>distance minimale</b> à laquelle ils vont se croiser. En dessous de <b>5 milles nautiques (9,26 km)</b>, c'est un conflit : la norme de séparation radar est violée.</p>
+<p><b>Mission :</b> change le cap ou la vitesse de l'avion orange pour que la distance minimale repasse au-dessus de 9,26 km, en le déviant le moins possible. Puis lance la simulation.</p>
+<div class="thales"><b>Chez Thales :</b> le système TopSky-ATC contrôle plus de 100 régions d'information de vol, soit environ 40 % de l'espace aérien mondial. Il intègre des outils de détection et de résolution de conflits qui font ce calcul en permanence.</div>
+</div>
+<div class="sim"><canvas id="cvAtc" height="340" aria-label="Deux avions et leurs trajectoires prévues"></canvas>
+<div class="ctl"><label for="slHdg">Changement de cap de l'avion orange <output id="oHdg"></output></label><input type="range" id="slHdg" min="-40" max="40" value="0">
+<label for="slSpd">Vitesse de l'avion orange <output id="oSpd"></output></label><input type="range" id="slSpd" min="-20" max="10" value="0"></div>
+<div class="read"><div><span>Distance minimale prévue</span><b id="rAtcD">–</b></div><div><span>Dans</span><b id="rAtcT">–</b></div><div><span>Conflits résolus</span><b id="rAtcS">0</b></div></div>
+<div class="btns"><button class="btn pri" id="btAtcGo" type="button">Lancer la simulation</button><button class="btn" id="btAtcNew" type="button">Nouveau scénario</button></div>
+<p class="say" id="atcSay"></p>
+</div>
+</div>
+<div class="exs" data-set="j4a"></div>
+</div>
+
+<aside class="pause"><div class="pv" data-yt="raiFrxbHxV0" data-title="Le saut de Felix Baumgartner, vu par ses yeux"></div><div class="pt"><p class="kick">Pause vidéo · avant le module 4.2</p><h3>Le saut de Felix Baumgartner, vu par ses yeux</h3><p>Le saut depuis la stratosphère filmé par les caméras de la combinaison. Ensuite, tu vas simuler sa vitesse.</p><p class="src">Vidéo YouTube · Red Bull</p><button class="btn seen" type="button" data-seen="raiFrxbHxV0">J'ai regardé</button></div></aside>
+
+<div class="mod"><p class="kick">Module 4.2 · 1 h</p><h3>La chute de Felix Baumgartner : simuler les frottements de l'air</h3>
+<div class="cols">
+<div>
+<p>Le 14 octobre 2012, Felix Baumgartner a sauté d'une capsule à environ 39 km d'altitude. Il a dépassé la vitesse du son en chute libre : 1 357,6 km/h selon les records officiels. Pourquoi a-t-il pu aller si vite ? Parce que là-haut, l'air est presque vide et le freine très peu.</p>
+<p>Deux forces : le <b>poids</b> (vers le bas) et la <b>traînée</b> de l'air (vers le haut), qui augmente avec la vitesse au carré et avec la densité de l'air ρ :</p>
+<div class="formula">traînée = ½ × ρ × CdA × v²</div>
+<p>Ce modèle est simplifié : la densité suit une exponentielle, la position du corps est supposée constante.</p>
+</div>
+<div class="sim"><canvas id="cvFall" height="250" aria-label="Vitesse de chute en fonction du temps"></canvas>
+<div class="ctl"><label for="slM">Masse avec la combinaison <output id="oM"></output></label><input type="range" id="slM" min="70" max="160" value="110">
+<label for="slCd">Surface de traînée CdA <output id="oCd"></output></label><input type="range" id="slCd" min="0.3" max="1.2" step="0.05" value="0.6">
+<label for="slH0">Altitude de départ <output id="oH0"></output></label><input type="range" id="slH0" min="5" max="40" value="39"></div>
+<div class="read"><div><span>Vitesse maximale simulée</span><b id="rFallV">–</b></div><div><span>Atteinte à</span><b id="rFallH">–</b></div><div><span>Record réel</span><b>1 357,6 km/h</b></div></div>
+</div>
+</div>
+<div class="exs" data-set="j4b"></div>
+</div>
+
+<div class="mod"><p class="kick">Module 4.3 · 1 h 30 · Python</p><h3>Code ta propre simulation d'Euler</h3>
+<p>Écris la boucle de simulation toi-même. Une fois qu'elle marche, essaie de retrouver le record en changeant CdA, ou ajoute l'ouverture du parachute.</p>
+<div class="py" data-py="j4"></div>
+</div>
+
+<div class="mod"><p class="kick">Pour aller plus loin, si tu as fini en avance</p><h3>Lectures du jour 4</h3><div class="vids" data-vids="j4"></div></div>
+</section>
+
+<!-- ================= JOUR 5 ================= -->
+<section class="day" id="s-5" hidden>
+<div class="head">
+<div><h2>Jour 5 · L'espace : orbites et défense planétaire</h2>
+<p class="lead">Pourquoi un satellite ne tombe pas ? Comment la NASA a dévié un astéroïde en 2022 avec la mission DART ? Tu vas simuler une mise en orbite, puis calculer l'effet d'un impact sur un astéroïde, et comparer ton calcul au résultat réel.</p></div>
+<div class="notion"><h3>Notion d'ingénieur : valider un modèle</h3><p>Un calcul ne vaut que s'il colle à la réalité. Les ingénieurs comparent toujours leurs simulations à des <b>mesures réelles</b> : ici, la période du satellite Sentinel-1 et le changement d'orbite mesuré après DART.</p></div>
+</div>
+
+<aside class="pause"><div class="pv" data-yt="kefoSS7ZZAQ" data-title="Pourquoi les satellites ne retombent pas sur la Terre ?"></div><div class="pt"><p class="kick">Pause vidéo · pour commencer la journée</p><h3>Pourquoi les satellites ne retombent pas sur la Terre ?</h3><p>L'exemple de la Station spatiale internationale, à 400 km d'altitude : une bonne introduction au canon de Newton.</p><p class="src">Vidéo YouTube</p><button class="btn seen" type="button" data-seen="kefoSS7ZZAQ">J'ai regardé</button></div></aside>
+
+<div class="mod"><p class="kick">Module 5.1 · 1 h</p><h3>Le canon de Newton : tomber… sans jamais toucher le sol</h3>
+<div class="cols">
+<div>
+<p>Newton a imaginé un canon au sommet d'une montagne immense. Un boulet tiré doucement retombe vite. Plus vite, il retombe plus loin. À une certaine vitesse, le sol « se dérobe » sous lui aussi vite qu'il tombe : il fait le tour de la Terre. C'est une <b>orbite</b>. Encore plus vite, il s'échappe.</p>
+<div class="formula">v<sub>orbite</sub> = √(GM ÷ r)</div>
+<p>avec GM = 3,986 × 10<sup>14</sup> m³/s² pour la Terre et r la distance au centre de la Terre (rayon terrestre 6 371 km + altitude).</p>
+<div class="thales"><b>Chez Thales :</b> Thales Alenia Space est le maître d'œuvre des satellites radar Sentinel-1 du programme européen Copernicus. Ils tournent à 693 km d'altitude, avec une période de 98,7 minutes. Et ce sont des radars : ils observent la Terre de jour comme de nuit, à travers les nuages.</div>
+</div>
+<div class="sim"><canvas id="cvOrb" height="340" aria-label="Trajectoire d'un boulet tiré autour de la Terre"></canvas>
+<div class="ctl"><label for="slV0">Vitesse de tir horizontale <output id="oV0"></output></label><input type="range" id="slV0" min="3" max="12" step="0.1" value="6.5"></div>
+<div class="btns"><button class="btn pri" id="btOrb" type="button">Tirer</button></div>
+<p class="say" id="orbSay"></p>
+</div>
+</div>
+<div class="exs" data-set="j5a"></div>
+</div>
+
+<aside class="pause"><div class="pv" data-yt="-LNT_6K9S5M" data-title="C'est pas sorcier : la Terre vue de l'espace"></div><div class="pt"><p class="kick">Pause vidéo · culture générale</p><h3>C'est pas sorcier : la Terre vue de l'espace</h3><p>Des dizaines de satellites observent la Terre en permanence. Jamy et Fred expliquent à quoi ils servent. Sentinel-1, construit par Thales Alenia Space, fait partie de cette famille.</p><p class="src">Vidéo YouTube · C'est pas sorcier</p><button class="btn seen" type="button" data-seen="-LNT_6K9S5M">J'ai regardé</button></div></aside>
+
+<div class="mod"><p class="kick">Module 5.2 · 1 h 30</p><h3>DART : dévier un astéroïde en le percutant</h3>
+<div class="cols">
+<div>
+<p>Le 26 septembre 2022, la sonde DART de la NASA (579 kg) a percuté à 6,14 km/s l'astéroïde Dimorphos (environ 150 m de diamètre), qui tourne autour d'un astéroïde plus gros, Didymos. Aucun danger pour la Terre : c'était un test.</p>
+<p>C'est de la physique de collision : la <b>quantité de mouvement</b> p = m × v de la sonde est transférée à l'astéroïde. Bonus inattendu : les débris éjectés ont poussé encore plus, comme un recul. On mesure ce bonus avec le facteur <b>β</b> (bêta) :</p>
+<div class="formula">Δv ≈ β × m × v ÷ M</div>
+<p>Un Δv de quelques millimètres par seconde paraît ridicule. Mais appliqué des années à l'avance, il décale l'astéroïde de milliers de km. Règle simplifiée de mécanique orbitale : décalage ≈ 3 × Δv × durée.</p>
+</div>
+<div class="sim">
+<div class="ctl"><label for="slDm">Masse de la sonde <output id="oDm"></output></label><input type="range" id="slDm" min="100" max="2000" step="10" value="580">
+<label for="slDu">Vitesse d'impact <output id="oDu"></output></label><input type="range" id="slDu" min="1" max="15" step="0.1" value="6.1">
+<label for="slDb">Facteur β (bonus des éjectas) <output id="oDb"></output></label><input type="range" id="slDb" min="1" max="5" step="0.1" value="3.6">
+<label for="slDd">Diamètre de l'astéroïde <output id="oDd"></output></label><input type="range" id="slDd" min="50" max="500" step="10" value="150">
+<label for="slDy">Années avant le passage près de la Terre <output id="oDy"></output></label><input type="range" id="slDy" min="1" max="30" value="10"></div>
+<div class="read"><div><span>Énergie de l'impact</span><b id="rDE">–</b></div><div><span>Masse de l'astéroïde</span><b id="rDM">–</b></div><div><span>Δv donné</span><b id="rDV">–</b></div><div><span>Décalage au passage</span><b id="rDX">–</b></div></div>
+<div id="dartBar" style="margin-top:12px"></div>
+<p class="say" id="dartSay"></p>
+</div>
+</div>
+<div class="exs" data-set="j5b"></div>
+</div>
+
+<aside class="pause"><div class="pv" data-yt="N-OvnVdZP_8" data-title="DART : les dernières minutes avant l'impact"></div><div class="pt"><p class="kick">Pause vidéo · après le module 5.2</p><h3>DART : les dernières minutes avant l'impact</h3><p>Les images envoyées par la caméra de DART pendant les cinq dernières minutes et demie, jusqu'à l'impact sur Dimorphos. Tu sais maintenant calculer l'effet de ce choc.</p><p class="src">Vidéo YouTube · images NASA/Johns Hopkins APL</p><button class="btn seen" type="button" data-seen="N-OvnVdZP_8">J'ai regardé</button></div></aside>
+
+<div class="mod"><p class="kick">Module 5.3 · 1 h 30 · Python</p><h3>Simule l'orbite de Sentinel-1 et valide ton modèle</h3>
+<p>Programme une mise en orbite pas à pas (comme hier avec Euler), puis vérifie que ta simulation retrouve la vraie période de Sentinel-1 : 98,7 minutes.</p>
+<div class="py" data-py="j5"></div>
+</div>
+
+<div class="mod"><p class="kick">Pour aller plus loin, si tu as fini en avance</p><h3>Lectures du jour 5</h3><div class="vids" data-vids="j5"></div></div>
+<div class="fin"><p><b>Bilan du stage :</b> en 5 jours, tu as fait ce que fait un ingénieur : modéliser, calculer, simuler, coder et évaluer la fiabilité d'un résultat en le comparant à la réalité.</p><a class="btn pri" href="#jour-1" style="display:inline-grid;place-items:center;text-decoration:none">Revoir le jour 1</a></div>
+</section>
+
+</div></main>
+
+<style>
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+footer p{margin:0 0 6px;max-width:90ch}
+</style>
+<footer class="band"><div class="wrap">
+<p>Les chiffres des systèmes cités viennent des pages officielles de Thales, de l'ESA, de la NASA et des articles scientifiques publiés sur DART (Nature, 2023). Les simulations utilisent des modèles simplifiés pour rester au niveau collège-lycée.</p>
+<p>Ta progression (exercices réussis) est enregistrée seulement dans ce navigateur.</p>
+</div></footer>
+
+<script>
+{
+/* ================= outils ================= */
+const $=i=>document.getElementById(i);
+const fr=(v,d=1)=>Number(v).toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:0});
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const PAL=()=>isDark()?{ink:'#e8ecf8',mute:'#8e98b5',grid:'#262f50',bg:'#141a30',cob:'#6f8cff',hot:'#ff7a45',gold:'#ffcf33',scope:'#071022',sweep:'#5ad1ff'}:{ink:'#0b1020',mute:'#6a7390',grid:'#d3daf0',bg:'#eef2ff',cob:'#1240e0',hot:'#e0400b',gold:'#c98a00',scope:'#07122a',sweep:'#5ad1ff'};
+const baseH=cv=>+(cv.dataset.h||(cv.dataset.h=cv.getAttribute('height')));
+function fit(cv){const h=baseH(cv);cv.style.height=h+'px';const w=cv.clientWidth||600,d=window.devicePixelRatio||1;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return[c,w,h]}
+const num=s=>{const v=parseFloat(String(s).replace(/\s/g,'').replace(',','.').replace('−','-'));return isFinite(v)?v:NaN};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let P={done:{}};try{P=JSON.parse(localStorage.getItem('stage-v1'))||P}catch(e){}
+const save=()=>{try{localStorage.setItem('stage-v1',JSON.stringify(P))}catch(e){}};
+const R=(a,b)=>a+Math.random()*(b-a);
+function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function onVisible(el,cb){if(!('IntersectionObserver'in window)){cb(true);return}const io=new IntersectionObserver(es=>es.forEach(e=>cb(e.isIntersecting)));io.observe(el)}
+
+/* ================= exercices ================= */
+const EX={
+j1a:[
+{q:"L'écho d'un avion revient 200 µs après l'émission. À quelle distance est-il ?",a:30,u:'km',h:"t = 200 × 10⁻⁶ s. d = 3×10⁸ × 200×10⁻⁶ ÷ 2.",s:"d = 3×10⁸ × 0,0002 ÷ 2 = 30 000 m = 30 km. (Ou : 200 µs × 150 m = 30 km.)"},
+{q:"Un avion est à 150 km. Combien de microsecondes dure l'aller-retour de l'onde ?",a:1000,u:'µs',h:"Retourne la formule : t = 2 × d ÷ c.",s:"t = 2 × 150 000 ÷ 3×10⁸ = 0,001 s = 1 000 µs."},
+{th:1,q:"Le STAR NG de Thales surveille jusqu'à 100 milles nautiques. 1 NM = 1,852 km. Quelle est cette portée en km ?",a:185.2,u:'km',h:"Multiplie par 1,852.",s:"100 × 1,852 = 185,2 km."},
+{th:1,q:"Pour un avion à la limite de portée du STAR NG (185,2 km), combien de microsecondes dure l'aller-retour ?",a:1234.7,u:'µs',tol:.01,h:"t = 2 × 185 200 ÷ 3×10⁸.",s:"t = 370 400 ÷ 3×10⁸ ≈ 0,0012347 s ≈ 1 235 µs."},
+{th:1,q:"L'antenne du STAR NG tourne à 15 tours par minute. Toutes les combien de secondes un avion est-il revu ?",a:4,u:'s',h:"Une minute = 60 s.",s:"60 ÷ 15 = 4 s par tour."}
+],
+j1b:[
+{q:"Antenne radar à 25 m, avion à 10 000 m. Distance maximale de détection d'après la formule de l'horizon ?",a:432.6,u:'km',tol:.01,h:"√25 = 5 et √10 000 = 100.",s:"4,12 × (5 + 100) = 4,12 × 105 ≈ 432,6 km."},
+{q:"Même antenne (25 m), mais un petit avion à 100 m d'altitude. Distance maximale ?",a:61.8,u:'km',tol:.01,h:"√100 = 10.",s:"4,12 × (5 + 10) = 61,8 km. Voler bas, c'est rester caché derrière la courbure de la Terre."},
+{q:"Un avion passe de 50 km à 150 km du radar (3 fois plus loin). L'écho est combien de fois plus faible ?",a:81,u:'fois',h:"Loi en 1/d⁴ : calcule 3⁴.",s:"3⁴ = 3 × 3 × 3 × 3 = 81 fois plus faible."},
+{th:1,q:"Le radar secondaire RSM NG de Thales voit jusqu'à 256 NM. Quelle est sa portée en km (arrondie à l'unité) ?",a:474,u:'km',tol:.01,h:"256 × 1,852.",s:"256 × 1,852 ≈ 474 km."}
+],
+j2a:[
+{q:"Avec f₀ = 2,8 GHz, un avion s'approche à 250 m/s. Quel est le décalage Doppler Δf ?",a:4667,u:'Hz',tol:.01,h:"Δf = 2 × 250 × 2,8×10⁹ ÷ 3×10⁸.",s:"Δf = 1,4×10¹² ÷ 3×10⁸ ≈ 4 667 Hz."},
+{q:"Le radar mesure Δf = 3 000 Hz (f₀ = 2,8 GHz). Quelle est la vitesse de l'avion en m/s ?",a:160.7,u:'m/s',tol:.01,h:"v = Δf × c ÷ (2 × f₀).",s:"v = 3 000 × 3×10⁸ ÷ (2 × 2,8×10⁹) ≈ 160,7 m/s."},
+{q:"Convertis 160,7 m/s en km/h.",a:578.5,u:'km/h',tol:.01,h:"1 m/s = 3,6 km/h.",s:"160,7 × 3,6 ≈ 578,5 km/h."},
+{th:1,q:"La longueur d'onde vaut λ = c ÷ f. Quelle est la longueur d'onde du STAR NG à 2,8 GHz, en centimètres ?",a:10.7,u:'cm',tol:.02,h:"λ = 3×10⁸ ÷ 2,8×10⁹ mètres.",s:"λ ≈ 0,107 m ≈ 10,7 cm. D'où le nom de « radar centimétrique »."}
+],
+j2b:[
+{q:"Avec x(t) = t², quelle est la vitesse moyenne de l'avion entre t = 10 s et t = 20 s ?",a:30,u:'m/s',h:"x(20) = 400 m, x(10) = 100 m.",s:"(400 − 100) ÷ (20 − 10) = 300 ÷ 10 = 30 m/s."},
+{q:"Quelle est sa vitesse instantanée à t = 20 s ? (x'(t) = 2t)",a:40,u:'m/s',h:"Remplace t par 20 dans 2t.",s:"x'(20) = 2 × 20 = 40 m/s."},
+{q:"Un avion de ligne décolle vers 80 m/s. À quel instant l'atteint-il avec ce modèle ?",a:40,u:'s',h:"Résous 2t = 80.",s:"2t = 80 donc t = 40 s."},
+{q:"Quelle distance a-t-il parcourue sur la piste à cet instant ?",a:1600,u:'m',h:"x(40) = 40².",s:"x(40) = 1 600 m : c'est réaliste pour une piste d'aéroport."}
+],
+j3a:[
+{q:"Deux plots à 4 s d'intervalle : Δx = 0,6 km et Δy = 0,8 km. Vitesse de l'avion en m/s ?",a:250,u:'m/s',h:"Pythagore : √(0,6² + 0,8²) en km, puis divise par 4 s.",s:"√(0,36 + 0,64) = 1 km = 1 000 m. 1 000 ÷ 4 = 250 m/s."},
+{q:"Même avion : quel est son cap en degrés ? (tan(cap) = Δx ÷ Δy)",a:36.9,u:'°',tol:.01,h:"Calcule arctan(0,6 ÷ 0,8) à la calculatrice.",s:"arctan(0,75) ≈ 36,9°. L'avion se dirige vers le nord-est."},
+{th:1,q:"Le RSM NG peut traiter 2 000 pistes par tour, à 15 tours par minute. Combien de pistes par seconde au maximum ?",a:500,u:'pistes/s',h:"Un tour dure 4 s.",s:"2 000 ÷ 4 s = 500 pistes mises à jour par seconde."}
+],
+j3b:[
+{q:"Quatre mesures de vitesse : 251, 247, 256 et 242 m/s. Quelle est la moyenne ?",a:249,u:'m/s',h:"Additionne et divise par 4.",s:"(251 + 247 + 256 + 242) ÷ 4 = 996 ÷ 4 = 249 m/s."},
+{q:"Règle des ingénieurs : en moyennant N mesures indépendantes, l'erreur est divisée par √N. Une mesure a une erreur de 40 m/s. Erreur avec 16 mesures ?",a:10,u:'m/s',h:"√16 = 4.",s:"40 ÷ √16 = 40 ÷ 4 = 10 m/s. Mais il faut 4 fois plus de temps : c'est un compromis."},
+{q:"Pour diviser l'erreur par 10, combien de mesures faut-il moyenner ?",a:100,u:'mesures',h:"√N = 10.",s:"N = 10² = 100 mesures."}
+],
+j4a:[
+{q:"La norme de séparation radar est de 5 NM. Combien de km ?",a:9.26,u:'km',tol:.01,h:"5 × 1,852.",s:"5 × 1,852 = 9,26 km."},
+{q:"Deux avions face à face à 60 km l'un de l'autre, chacun à 900 km/h. Dans combien de secondes se croisent-ils ?",a:120,u:'s',h:"Ils se rapprochent à 1 800 km/h.",s:"60 ÷ 1 800 = 1/30 h = 2 min = 120 s. D'où l'importance de détecter les conflits tôt."},
+{th:1,q:"TopSky-ATC contrôle environ 40 % de l'espace aérien mondial. Si l'on compte environ 100 000 vols par jour dans le monde, combien de vols cela représente-t-il si le trafic était réparti uniformément ?",a:40000,u:'vols',h:"40 % de 100 000.",s:"0,40 × 100 000 = 40 000 vols par jour (ordre de grandeur, le trafic n'est pas réparti uniformément)."}
+],
+j4b:[
+{q:"Sans air, un objet en chute libre a une vitesse v = g × t (g = 9,81 m/s²). Vitesse après 10 s ?",a:98.1,u:'m/s',h:"9,81 × 10.",s:"v = 98,1 m/s, soit environ 353 km/h."},
+{q:"Distance parcourue pendant ces 10 s : d = ½ × g × t². Combien de mètres ?",a:490.5,u:'m',h:"0,5 × 9,81 × 100.",s:"d = 0,5 × 9,81 × 100 = 490,5 m."},
+{q:"Méthode d'Euler : v = 50 m/s, a = 8 m/s², pas dt = 0,5 s. Nouvelle vitesse ?",a:54,u:'m/s',h:"v_nouveau = v + a × dt.",s:"50 + 8 × 0,5 = 54 m/s. La simulation répète ce calcul des milliers de fois."}
+],
+j5a:[
+{th:1,q:"Sentinel-1 orbite à 693 km d'altitude. Quelle est sa distance r au centre de la Terre, en km ?",a:7064,u:'km',h:"6 371 + 693.",s:"r = 6 371 + 693 = 7 064 km."},
+{th:1,q:"Calcule sa vitesse orbitale v = √(GM ÷ r), en km/s (r en mètres !).",a:7.51,u:'km/s',tol:.01,h:"√(3,986×10¹⁴ ÷ 7,064×10⁶) en m/s.",s:"√(5,643×10⁷) ≈ 7 512 m/s ≈ 7,51 km/s, soit environ 27 000 km/h."},
+{th:1,q:"Sa période est de 98,7 minutes. Combien de tours de la Terre fait-il par jour ?",a:14.6,u:'tours',tol:.01,h:"Un jour = 1 440 minutes.",s:"1 440 ÷ 98,7 ≈ 14,6 tours par jour."},
+{th:1,q:"Sentinel-1 est un radar. Combien de millisecondes met son onde pour l'aller-retour jusqu'au sol, juste en dessous (693 km) ?",a:4.62,u:'ms',tol:.01,h:"t = 2d ÷ c, comme au jour 1.",s:"t = 2 × 693 000 ÷ 3×10⁸ = 0,00462 s = 4,62 ms."}
+],
+j5b:[
+{q:"Énergie cinétique de DART : E = ½ × m × v², avec m = 579,4 kg et v = 6 144,9 m/s. Résultat en gigajoules (10⁹ J) ?",a:10.94,u:'GJ',tol:.01,h:"0,5 × 579,4 × 6 144,9².",s:"E ≈ 1,094 × 10¹⁰ J ≈ 10,94 GJ, l'équivalent d'environ 2,6 tonnes de TNT."},
+{q:"Quantité de mouvement de DART p = m × v, en millions de kg·m/s ?",a:3.56,u:'× 10⁶ kg·m/s',tol:.01,h:"579,4 × 6 144,9.",s:"p ≈ 3 560 000 kg·m/s ≈ 3,56 × 10⁶."},
+{q:"Masse de Dimorphos estimée à 4,3 × 10⁹ kg. Sans bonus des éjectas (β = 1), quel Δv en mm/s ?",a:0.83,u:'mm/s',tol:.03,h:"Δv = p ÷ M, en m/s, puis × 1 000.",s:"3,56×10⁶ ÷ 4,3×10⁹ ≈ 0,00083 m/s ≈ 0,83 mm/s."},
+{q:"Les scientifiques ont mesuré β ≈ 3,6. Quel Δv en mm/s ?",a:2.99,u:'mm/s',tol:.03,h:"Multiplie le résultat précédent par 3,6.",s:"0,83 × 3,6 ≈ 3 mm/s. La mesure réelle de la variation de vitesse le long de l'orbite est 2,7 mm/s : notre calcul simple tombe très près."}
+]
+};
+function renderEx(){
+  document.querySelectorAll('.exs').forEach(box=>{
+    const set=box.dataset.set,L=EX[set]||[];
+    box.innerHTML=L.map((e,i)=>{const id=set+'-'+i,ok=P.done[id];
+      return`<div class="ex${e.th?' th':''}${ok?' done':''}" data-id="${id}"><span class="tag">${e.th?'Système Thales · ':''}Exercice ${i+1}${ok?' · réussi':''}</span><p>${e.q}</p><div class="row"><input type="text" inputmode="decimal" aria-label="Ta réponse"><span class="unit">${e.u}</span><button class="btn" type="button">Vérifier</button></div><p class="fb"></p><details><summary>Un indice</summary><p>${e.h}</p></details><details><summary>La solution</summary><p>${e.s}</p></details></div>`}).join('');
+  });
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.ex .row button');if(!b)return;
+  const card=b.closest('.ex'),id=card.dataset.id,[set,i]=id.split('-'),ex=EX[set][+i];
+  const v=num(card.querySelector('input').value),fb=card.querySelector('.fb');
+  if(isNaN(v)){fb.textContent='Écris un nombre (virgule ou point accepté).';fb.className='fb bad';return}
+  const tol=ex.tol||.02;
+  if(Math.abs(v-ex.a)<=tol*Math.abs(ex.a)+1e-9){fb.textContent='Juste ! Bien joué.';fb.className='fb good';card.classList.add('done');card.querySelector('.tag').textContent=(ex.th?'Système Thales · ':'')+'Exercice '+(+i+1)+' · réussi';P.done[id]=1;save();progress()}
+  else{const r=v/ex.a;fb.textContent=(r>9&&r<11)||(r>.09&&r<.11)||(r>990&&r<1010)||(r>.00099&&r<.00101)?'Presque : il y a sans doute une erreur d\'unité (un facteur 10 ou 1 000).':(r>1.9&&r<2.1)||(r>.47&&r<.53)?'Presque : vérifie le facteur 2 (aller-retour ?).':'Pas encore. Relis l\'indice et refais le calcul.';fb.className='fb bad'}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.ex input')){e.preventDefault();e.target.closest('.row').querySelector('button').click()}});
+
+/* ================= navigation ================= */
+const DAYS=[['Jour 1','Le radar'],['Jour 2','Doppler et dérivée'],['Jour 3','Suivre un avion'],['Jour 4','Contrôle aérien'],['Jour 5','Orbites et DART']];
+function progress(){
+  $('days').innerHTML=DAYS.map(([a,b],i)=>{const sets=Object.keys(EX).filter(k=>k.startsWith('j'+(i+1))),tot=sets.reduce((s,k)=>s+EX[k].length,0),ok=sets.reduce((s,k)=>s+EX[k].filter((_,j)=>P.done[k+'-'+j]).length,0);
+    const vs=[...document.querySelectorAll(`#s-${i+1} [data-seen]`)].map(b=>b.dataset.seen),vo=vs.filter(v=>(P.seen||{})[v]).length;
+    return`<a href="#jour-${i+1}" ${cur===i+1?'aria-current="page"':''}><b>${a} · ${ok}/${tot} ex. · ${vo}/${vs.length} vidéos</b><span>${b}</span><i><u style="width:${tot?100*ok/tot:0}%"></u></i></a>`}).join('');
+}
+let cur=1;
+function route(){
+  const m=/^#jour-([1-5])$/.exec(location.hash);cur=m?+m[1]:1;
+  document.querySelectorAll('section.day').forEach(s=>s.hidden=s.id!=='s-'+cur);
+  progress();requestAnimationFrame(drawAll);
+}
+addEventListener('hashchange',()=>{route();const t=document.querySelector('main');if(t&&scrollY>t.offsetTop)t.scrollIntoView()});
+
+/* ================= 1.1 impulsion ================= */
+const pulse={d:120,t0:0,run:false};
+function drawPulse(){
+  const cv=$('cvPulse'),[c,w,h]=fit(cv),p=PAL();c.clearRect(0,0,w,h);
+  const x0=40,x1=w-40,px=x0+(x1-x0)*pulse.d/300,y=h/2+10;
+  c.strokeStyle=p.grid;c.setLineDash([4,6]);c.beginPath();c.moveTo(x0,y);c.lineTo(x1,y);c.stroke();c.setLineDash([]);
+  c.fillStyle=p.ink;c.beginPath();c.moveTo(x0-12,y+40);c.lineTo(x0+12,y+40);c.lineTo(x0,y+4);c.fill();
+  c.beginPath();c.ellipse(x0,y-4,16,7,-.5,0,Math.PI*2);c.fill();
+  c.font='13px Inter';c.fillText('radar',x0-16,y+58);
+  c.save();c.translate(px,y-30);c.fillStyle=p.cob;c.beginPath();c.moveTo(18,0);c.lineTo(-14,-4);c.lineTo(-18,-12);c.lineTo(-20,-12);c.lineTo(-18,0);c.lineTo(-20,12);c.lineTo(-18,12);c.lineTo(-14,4);c.closePath();c.fill();
+  c.fillRect(-6,-16,6,32);c.restore();
+  c.fillStyle=p.mute;c.fillText(fr(pulse.d,0)+' km',px-18,y-52);
+  if(pulse.run){const k=(performance.now()-pulse.t0)/2400;
+    if(k>=1){pulse.run=false;$('rPulseT').textContent=fr(2*pulse.d*1000/3e8*1e6,1)+' µs';$('rPulseD').textContent=fr(pulse.d,0)+' km'}
+    else{const f=k<.5?k*2:2-k*2,xx=x0+(px-30-x0)*f;c.fillStyle=k<.5?p.hot:p.gold;c.beginPath();c.arc(xx,y-14,7,0,Math.PI*2);c.fill();
+      for(let r=1;r<4;r++){c.globalAlpha=.35/r;c.beginPath();c.arc(xx-(k<.5?1:-1)*r*10,y-14,7,0,Math.PI*2);c.fill()}c.globalAlpha=1;
+      $('rPulseT').textContent=fr(k*2*pulse.d*1000/3e8*1e6,0)+' µs';requestAnimationFrame(drawPulse)}}
+}
+$('slPulse').addEventListener('input',e=>{pulse.d=+e.target.value;$('oPulse').textContent=e.target.value+' km';drawPulse()});
+$('btPulse').addEventListener('click',()=>{pulse.t0=performance.now();pulse.run=true;$('rPulseD').textContent='…';drawPulse()});
+$('oPulse').textContent=pulse.d+' km';
+
+/* ================= 1.2 écran radar ================= */
+const CALLS=['AFR1842','EZY45KT','RYR8QW','DLH4TM','TVF62BP'];
+let ppi=null,ppiSel=-1,ppiOn=false;
+function newPPI(){ppi={a:0,pl:CALLS.map((n,i)=>{const r=R(25,145),th=R(0,Math.PI*2),hd=R(0,Math.PI*2);return{n,x:r*Math.sin(th),y:r*Math.cos(th),vx:Math.sin(hd)*.25,vy:Math.cos(hd)*.25,seen:0,ok:false,bx:0,by:0}}),t:performance.now()}}
+newPPI();
+function drawPPI(){
+  const cv=$('cvPPI'),[c,w,h]=fit(cv),p=PAL(),cx=w/2,cy=h/2,Rr=Math.min(w,h)/2-14,k=Rr/150,now=performance.now(),dt=Math.min(.1,(now-ppi.t)/1000);ppi.t=now;
+  ppi.a=(ppi.a+dt*Math.PI*2/4)%(Math.PI*2);
+  c.fillStyle=p.scope;c.fillRect(0,0,w,h);
+  c.strokeStyle='rgba(90,209,255,.28)';c.lineWidth=1;
+  for(const r of[50,100,150]){c.beginPath();c.arc(cx,cy,r*k,0,Math.PI*2);c.stroke()}
+  c.beginPath();c.moveTo(cx-Rr,cy);c.lineTo(cx+Rr,cy);c.moveTo(cx,cy-Rr);c.lineTo(cx,cy+Rr);c.stroke();
+  c.fillStyle='rgba(90,209,255,.6)';c.font='12px Inter';c.fillText('50 km',cx+50*k+3,cy-4);c.fillText('100',cx+100*k+3,cy-4);c.fillText('N',cx+4,cy-Rr+12);
+  const g=c.createConicGradient?c.createConicGradient(ppi.a-Math.PI/2-.6,cx,cy):null;
+  if(g){g.addColorStop(0,'rgba(90,209,255,0)');g.addColorStop(.095,'rgba(90,209,255,.35)');g.addColorStop(.0955,'rgba(90,209,255,0)');c.fillStyle=g;c.beginPath();c.arc(cx,cy,Rr,0,Math.PI*2);c.fill()}
+  c.strokeStyle='#5ad1ff';c.lineWidth=2;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Rr*Math.sin(ppi.a),cy-Rr*Math.cos(ppi.a));c.stroke();
+  ppi.pl.forEach((q,i)=>{q.x+=q.vx*dt;q.y+=q.vy*dt;const r=Math.hypot(q.x,q.y);if(r>148){q.vx*=-1;q.vy*=-1}
+    let az=Math.atan2(q.x,q.y);if(az<0)az+=Math.PI*2;let dd=(ppi.a-az+Math.PI*2)%(Math.PI*2);if(dd<.12){q.seen=now;q.bx=q.x;q.by=q.y}
+    const age=(now-q.seen)/4000;if(age<1){const X=cx+q.bx*k,Y=cy-q.by*k;c.globalAlpha=1-age*.75;c.fillStyle=q.ok?p.gold:'#7cf3ff';c.beginPath();c.arc(X,Y,i===ppiSel?7:5,0,Math.PI*2);c.fill();
+      if(i===ppiSel){c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.arc(X,Y,12,0,Math.PI*2);c.stroke()}
+      c.font='12px Inter';c.fillStyle=q.ok?p.gold:'#bfefff';c.fillText(q.n+(q.ok?' · '+fr(Math.hypot(q.bx,q.by),0)+' km':''),X+9,Y-8);c.globalAlpha=1}});
+  if(ppiOn&&!RM)requestAnimationFrame(drawPPI);
+}
+$('cvPPI').addEventListener('click',e=>{
+  const cv=$('cvPPI'),r=cv.getBoundingClientRect(),w=r.width,h=baseH(cv),Rr=Math.min(w,h)/2-14,k=Rr/150,mx=e.clientX-r.left,my=e.clientY-r.top;
+  let best=-1,bd=30;ppi.pl.forEach((q,i)=>{const d=Math.hypot(w/2+q.bx*k-mx,h/2-q.by*k-my);if(d<bd&&q.seen){bd=d;best=i}});
+  if(best<0){$('ppiSay').textContent='Touche un écho (un point lumineux).';return}
+  ppiSel=best;const q=ppi.pl[best];q.lock=Math.hypot(q.bx,q.by);let az=Math.atan2(q.bx,q.by)*180/Math.PI;if(az<0)az+=360;
+  $('ppiAsk').hidden=false;$('ppiQ').textContent=`${q.n} : écho reçu ${fr(2*q.lock*1000/3e8*1e6,1)} µs après l'impulsion, azimut ${fr(az,0)}°. À quelle distance est-il (en km) ?`;
+  $('ppiSay').textContent=q.ok?'Cet avion est déjà identifié, mais tu peux recalculer.':'';$('ppiIn').value='';$('ppiIn').focus();if(RM)drawPPI();
+});
+function ppiCheck(){if(ppiSel<0)return;const q=ppi.pl[ppiSel],v=num($('ppiIn').value);
+  if(Math.abs(v-q.lock)<=.02*q.lock){q.ok=true;$('ppiSay').textContent=`Exact : ${q.n} est à ${fr(q.lock,1)} km.`;$('ppiSay').className='say good';$('ppiAsk').hidden=true;ppiSel=-1}
+  else{$('ppiSay').textContent='Pas tout à fait. Rappel : 1 µs d\'aller-retour = 150 m.';$('ppiSay').className='say bad'}
+  const n=ppi.pl.filter(q=>q.ok).length;$('ppiScore').textContent=n+' / 5';if(n===5)$('ppiSay').textContent='Les 5 avions sont identifiés : bravo, contrôleur !';if(RM)drawPPI()}
+$('ppiOk').addEventListener('click',ppiCheck);$('ppiIn').addEventListener('keydown',e=>{if(e.key==='Enter')ppiCheck()});
+onVisible($('cvPPI'),v=>{const was=ppiOn;ppiOn=v;if(v&&!was){ppi.t=performance.now();drawPPI()}});
+
+/* ================= 1.3 horizon ================= */
+function drawHor(){
+  const hr=+$('slHr').value,ha=+$('slHa').value,d=+$('slHd').value;
+  $('oHr').textContent=hr+' m';$('oHa').textContent=fr(ha,0)+' m';$('oHd').textContent=d+' km';
+  const dmax=4.12*(Math.sqrt(hr)+Math.sqrt(ha)),vis=d<=dmax,cv=$('cvHor'),[c,w,h]=fit(cv),p=PAL();
+  c.clearRect(0,0,w,h);const Re=8495,X=x=>20+(w-40)*x/500,top=20,bot=h-30,Y=z=>top+(bot-top)*(1-(z+12000)/(13000+12000));
+  const drop=x=>x*x/(2*Re)*1000;
+  c.fillStyle=isDark()?'#1b2647':'#d8e1fb';c.beginPath();c.moveTo(X(0),Y(0));for(let x=0;x<=500;x+=5)c.lineTo(X(x),Y(-drop(x)));c.lineTo(X(500),h);c.lineTo(X(0),h);c.fill();
+  c.strokeStyle=p.mute;c.lineWidth=1.5;c.beginPath();for(let x=0;x<=500;x+=5)c[x?'lineTo':'moveTo'](X(x),Y(-drop(x)));c.stroke();
+  const rx=X(0),ry=Y(hr*30),ax=X(d),ay=Y(-drop(d)+ha);
+  c.strokeStyle=p.ink;c.lineWidth=3;c.beginPath();c.moveTo(rx,Y(0));c.lineTo(rx,ry);c.stroke();
+  c.strokeStyle=vis?p.cob:p.hot;c.lineWidth=2;c.setLineDash(vis?[]:[6,5]);c.beginPath();c.moveTo(rx,ry);c.lineTo(ax,ay);c.stroke();c.setLineDash([]);
+  c.fillStyle=vis?p.cob:p.hot;c.beginPath();c.arc(ax,ay,6,0,Math.PI*2);c.fill();
+  c.fillStyle=p.ink;c.font='12px Inter';c.fillText('radar',rx+6,ry);c.fillText('avion',ax-16,ay-10);
+  c.fillStyle=p.mute;c.fillText('courbure exagérée pour être visible',w-230,h-10);
+  $('horSay').textContent=vis?`Visible : portée maximale ${fr(dmax,0)} km pour cette altitude.`:`Caché sous l'horizon : il faudrait être à moins de ${fr(dmax,0)} km.`;$('horSay').className='say '+(vis?'good':'bad');
+}
+['slHr','slHa','slHd'].forEach(i=>$(i).addEventListener('input',drawHor));
+
+/* ================= 2.1 Doppler ondes ================= */
+let dopOn=false,dopT=performance.now(),dopX=0,waves=[];
+function drawDop(){
+  const cv=$('cvDop'),[c,w,h]=fit(cv),p=PAL(),s=+$('slDop').value/100,now=performance.now(),dt=Math.min(.05,(now-dopT)/1000);dopT=now;
+  const vw=90;dopX+=s*vw*dt;if(dopX>w-40){dopX=40;waves=[]}if(dopX<40)dopX=40;
+  if(!waves.length||now-waves[waves.length-1].t>350)waves.push({x:dopX,t:now});waves=waves.filter(q=>(now-q.t)/1000*vw<w);
+  c.clearRect(0,0,w,h);c.strokeStyle=p.cob;c.lineWidth=1.6;
+  waves.forEach(q=>{const r=(now-q.t)/1000*vw;c.globalAlpha=Math.max(.1,1-r/w);c.beginPath();c.arc(q.x,h/2,r,0,Math.PI*2);c.stroke()});c.globalAlpha=1;
+  c.fillStyle=p.hot;c.beginPath();c.arc(dopX,h/2,8,0,Math.PI*2);c.fill();
+  c.fillStyle=p.ink;c.font='13px Inter';c.fillText('devant : aigu',w-110,22);c.fillText('derrière : grave',10,22);
+  $('oDop').textContent=fr(s*100,0)+' % de la vitesse des ondes';$('rDopF').textContent='× '+fr(1/(1-s),2);$('rDopB').textContent='× '+fr(1/(1+s),2);
+  if(dopOn&&!RM&&cur===2)requestAnimationFrame(drawDop);
+}
+onVisible($('cvDop'),v=>{const was=dopOn;dopOn=v;if(v&&!was){dopT=performance.now();drawDop()}});
+$('slDop').addEventListener('input',()=>{if(RM||!dopOn)drawDop()});
+
+/* ================= 2.2 Doppler radar ================= */
+function dv(){const v=+$('slDv').value,f=2*v*2.8e9/3e8;$('oDv').textContent=v+' m/s';$('rDvK').textContent=fr(v*3.6,0)+' km/h';$('rDvF').textContent=fr(f,0)+' Hz';$('rDvR').textContent=fr(f/2.8e9*1e6,2)+' millionièmes'}
+$('slDv').addEventListener('input',dv);
+
+/* ================= 2.3 dérivée ================= */
+function drawDer(){
+  const t0=+$('slT0').value,D=+$('slDt').value,cv=$('cvDer'),[c,w,h]=fit(cv),p=PAL(),L=44,B=h-30,T=12,Rg=w-12,X=t=>L+(Rg-L)*t/40,Y=x=>B-(B-T)*x/1600;
+  $('oT0').textContent=fr(t0,1)+' s';$('oDt').textContent=fr(D,1)+' s';
+  c.clearRect(0,0,w,h);c.strokeStyle=p.grid;c.lineWidth=1;c.fillStyle=p.mute;c.font='12px Inter';
+  for(let t=0;t<=40;t+=10){c.beginPath();c.moveTo(X(t),T);c.lineTo(X(t),B);c.stroke();c.fillText(t+' s',X(t)-8,B+16)}
+  for(let x=0;x<=1600;x+=400){c.beginPath();c.moveTo(L,Y(x));c.lineTo(Rg,Y(x));c.stroke();c.fillText(x,4,Y(x)+4)}
+  c.strokeStyle=p.ink;c.lineWidth=2.5;c.beginPath();for(let t=0;t<=40;t+=.5)c[t?'lineTo':'moveTo'](X(t),Y(t*t));c.stroke();
+  const t1=Math.min(40,t0+D),m=(t1*t1-t0*t0)/(t1-t0);
+  const line=(sl,col,dash)=>{c.strokeStyle=col;c.lineWidth=2;c.setLineDash(dash);c.save();c.beginPath();c.rect(L,T,Rg-L,B-T);c.clip();c.beginPath();c.moveTo(X(0),Y(t0*t0-sl*t0));c.lineTo(X(40),Y(t0*t0+sl*(40-t0)));c.stroke();c.restore();c.setLineDash([])};
+  line(m,p.hot,[]);line(2*t0,p.cob,[7,5]);
+  for(const[t,col]of[[t0,p.cob],[t1,p.hot]]){c.fillStyle=col;c.beginPath();c.arc(X(t),Y(t*t),5,0,Math.PI*2);c.fill()}
+  c.fillStyle=p.hot;c.fillText('sécante',X(t1)+8,Y(t1*t1)+16);c.fillStyle=p.cob;c.fillText('tangente',X(t0)-62,Y(t0*t0)-10);c.fillStyle=p.mute;c.fillText('position (m)',L+4,T+12);
+  $('rDerM').textContent=fr(m,2)+' m/s';$('rDerI').textContent=fr(2*t0,2)+' m/s';
+}
+['slT0','slDt'].forEach(i=>$(i).addEventListener('input',drawDer));
+
+/* ================= 3.1 plots ================= */
+let PL=null;
+function newPlots(){const hd=R(0,2*Math.PI),v=Math.round(R(150,280)),dx=v*4*Math.sin(hd)/1000,dy=v*4*Math.cos(hd)/1000,x1=+R(-30,30).toFixed(1),y1=+R(-30,30).toFixed(1);
+  PL={x1,y1,x2:+(x1+dx).toFixed(3),y2:+(y1+dy).toFixed(3)};PL.v=Math.hypot(PL.x2-x1,PL.y2-y1)*1000/4;
+  $('plotsTxt').innerHTML=`Plot 1 : (${fr(PL.x1,3)} ; ${fr(PL.y1,3)}) km.<br>Plot 2, 4 s plus tard : (${fr(PL.x2,3)} ; ${fr(PL.y2,3)}) km.<br>Quelle est la vitesse de l'avion ?`;$('plotsSay').textContent='';$('plotsIn').value='';drawPlots()}
+function drawPlots(){const cv=$('cvPlots'),[c,w,h]=fit(cv),p=PAL();c.clearRect(0,0,w,h);
+  const mx=(PL.x1+PL.x2)/2,my=(PL.y1+PL.y2)/2,sc=Math.min(w,h)*.32/Math.max(.3,Math.hypot(PL.x2-PL.x1,PL.y2-PL.y1)),X=x=>w/2+(x-mx)*sc,Y=y=>h/2-(y-my)*sc;
+  c.strokeStyle=p.grid;for(let i=-6;i<=6;i++){c.beginPath();c.moveTo(w/2+i*sc*.2,0);c.lineTo(w/2+i*sc*.2,h);c.stroke();c.beginPath();c.moveTo(0,h/2+i*sc*.2);c.lineTo(w,h/2+i*sc*.2);c.stroke()}
+  c.strokeStyle=p.mute;c.setLineDash([5,4]);c.beginPath();c.moveTo(X(PL.x1),Y(PL.y1));c.lineTo(X(PL.x2),Y(PL.y1));c.lineTo(X(PL.x2),Y(PL.y2));c.stroke();c.setLineDash([]);
+  c.strokeStyle=p.cob;c.lineWidth=3;c.beginPath();c.moveTo(X(PL.x1),Y(PL.y1));c.lineTo(X(PL.x2),Y(PL.y2));c.stroke();c.lineWidth=1;
+  c.fillStyle=p.ink;for(const[x,y,n]of[[PL.x1,PL.y1,'plot 1'],[PL.x2,PL.y2,'plot 2']]){c.beginPath();c.arc(X(x),Y(y),6,0,Math.PI*2);c.fill();c.font='13px Inter';c.fillText(n,X(x)+9,Y(y)-8)}
+  c.fillStyle=p.mute;c.fillText('Δx',(X(PL.x1)+X(PL.x2))/2-8,Y(PL.y1)+(PL.y2>PL.y1?16:-8));c.fillText('Δy',X(PL.x2)+6,(Y(PL.y1)+Y(PL.y2))/2);c.fillText('nord ↑ (grille : 200 m)',8,16);}
+$('btPlots').addEventListener('click',newPlots);
+function plotsCheck(){const v=num($('plotsIn').value),ok=Math.abs(v-PL.v)<=.02*PL.v;$('plotsSay').textContent=ok?`Exact : ${fr(PL.v,1)} m/s, soit ${fr(PL.v*3.6,0)} km/h.`:'Pas encore. Calcule Δx et Δy, applique Pythagore, convertis en mètres et divise par 4 s.';$('plotsSay').className='say '+(ok?'good':'bad')}
+$('plotsOk').addEventListener('click',plotsCheck);$('plotsIn').addEventListener('keydown',e=>{if(e.key==='Enter')plotsCheck()});
+
+/* ================= 3.2 pistage ================= */
+let TR=null;
+function trial(sig,N){const K=12,ts=[],ms=[];for(let k=0;k<K;k++){ts.push(4*k);ms.push(250*4*k+gauss()*sig)}
+  const A=(ms[K-1]-ms[K-2])/4,tn=ts.slice(K-N),mn=ms.slice(K-N),tm=tn.reduce((a,b)=>a+b)/N,mm=mn.reduce((a,b)=>a+b)/N;let sxy=0,sxx=0;for(let i=0;i<N;i++){sxy+=(tn[i]-tm)*(mn[i]-mm);sxx+=(tn[i]-tm)**2}
+  const B=sxy/sxx;return{ts,ms,A,B,b0:mm-B*tm}}
+function oneTrial(){const sig=+$('slSig').value,N=+$('slN').value;TR=trial(sig,N);TR.N=N;$('rTrkA').textContent=fr(TR.A,0)+' m/s';$('rTrkB').textContent=fr(TR.B,0)+' m/s';drawTrk()}
+function drawTrk(){const cv=$('cvTrk'),[c,w,h]=fit(cv),p=PAL(),L=48,B=h-28,T=10,Rg=w-10,X=t=>L+(Rg-L)*t/44,Y=x=>B-(B-T)*(x+500)/(11500);
+  c.clearRect(0,0,w,h);c.font='12px Inter';c.strokeStyle=p.grid;c.fillStyle=p.mute;for(let t=0;t<=44;t+=8){c.beginPath();c.moveTo(X(t),T);c.lineTo(X(t),B);c.stroke();c.fillText(t+' s',X(t)-8,B+16)}
+  c.fillText('position (km)',L+4,T+12);for(let x=0;x<=10000;x+=2500){c.fillText(x/1000,8,Y(x)+4)}
+  c.strokeStyle=p.mute;c.setLineDash([4,4]);c.beginPath();c.moveTo(X(0),Y(0));c.lineTo(X(44),Y(11000));c.stroke();c.setLineDash([]);
+  const K=TR.ts.length,t0=TR.ts[K-TR.N];c.strokeStyle=p.cob;c.lineWidth=2.5;c.beginPath();c.moveTo(X(t0),Y(TR.b0+TR.B*t0));c.lineTo(X(44),Y(TR.b0+TR.B*44));c.stroke();
+  c.strokeStyle=p.hot;c.beginPath();c.moveTo(X(TR.ts[K-2]),Y(TR.ms[K-2]));c.lineTo(X(44),Y(TR.ms[K-2]+TR.A*(44-TR.ts[K-2])));c.stroke();c.lineWidth=1;
+  c.fillStyle=p.ink;TR.ts.forEach((t,i)=>{c.beginPath();c.arc(X(t),Y(TR.ms[i]),4,0,Math.PI*2);c.fill()});
+  c.fillStyle=p.hot;c.fillText('A',X(44)-14,Y(TR.ms[K-2]+TR.A*(44-TR.ts[K-2]))-6);c.fillStyle=p.cob;c.fillText('B',X(44)-14,Y(TR.b0+TR.B*44)+16)}
+function mc(){const sig=+$('slSig').value,N=+$('slN').value,eA=[],eB=[];for(let i=0;i<1000;i++){const r=trial(sig,N);eA.push(r.A-250);eB.push(r.B-250)}
+  const rms=a=>Math.sqrt(a.reduce((s,x)=>s+x*x,0)/a.length),ra=rms(eA),rb=rms(eB),lim=Math.max(10,Math.ceil(Math.max(ra,rb)*3/10)*10),nb=15;
+  const hist=a=>{const hh=Array(nb).fill(0);a.forEach(x=>{const k=Math.floor((x+lim)/(2*lim)*nb);if(k>=0&&k<nb)hh[k]++});return hh};
+  const hA=hist(eA),hB=hist(eB),mx=Math.max(...hA,...hB,1);
+  const row=(hh,col,name,r)=>`<div style="margin-bottom:8px"><div style="font-size:14px;font-weight:600;margin-bottom:4px">Algorithme ${name} · erreur typique <span style="color:${col}">${fr(r,1)} m/s</span></div><div style="display:flex;align-items:flex-end;gap:2px;height:60px">${hh.map(v=>`<div style="flex:1;background:${col};height:${100*v/mx}%;border-radius:2px 2px 0 0"></div>`).join('')}</div></div>`;
+  const p=PAL();$('hist').innerHTML=row(hA,p.hot,'A',ra)+row(hB,p.cob,'B',rb)+`<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mute)"><span>−${lim} m/s</span><span>erreur 0</span><span>+${lim} m/s</span></div><p style="margin:8px 0 0;font-size:15px">${rb<ra?`B est ${fr(ra/rb,1)} fois plus précis que A : utiliser plus de mesures réduit l'erreur.`:'Avec ces réglages, A et B se valent.'}</p>`;oneTrial()}
+$('slSig').addEventListener('input',e=>{$('oSig').textContent=e.target.value+' m';oneTrial()});$('slN').addEventListener('input',e=>{$('oN').textContent=e.target.value;oneTrial()});
+$('btTrk1').addEventListener('click',oneTrial);$('btTrkMC').addEventListener('click',mc);
+
+/* ================= 4.1 contrôleur ================= */
+let ATC=null,atcScore=0,atcAnim=0;
+function newAtc(){
+  for(let tries=0;tries<50;tries++){const tc=R(5,9),vA=R(800,900)/3600,vB=R(780,880)/3600,hA=R(60,120)*Math.PI/180,hB=hA+R(55,125)*Math.PI/180*(Math.random()<.5?-1:1),cx=R(-10,10),cy=R(-10,10),off=R(0,4);
+    const A={x:cx-Math.sin(hA)*vA*tc*60,y:cy-Math.cos(hA)*vA*tc*60,h:hA,v:vA},B={x:cx+off-Math.sin(hB)*vB*tc*60,y:cy-Math.cos(hB)*vB*tc*60,h:hB,v:vB};
+    if(Math.max(Math.abs(A.x),Math.abs(A.y),Math.abs(B.x),Math.abs(B.y))<75){ATC={A,B,t:0,run:false,done:false};break}}
+  $('slHdg').value=0;$('slSpd').value=0;$('atcSay').textContent='';updAtc();
+}
+function cpa(){const A=ATC.A,B=ATC.B,hb=B.h+(+$('slHdg').value)*Math.PI/180,vb=B.v*(1+(+$('slSpd').value)/100);
+  const vax=Math.sin(A.h)*A.v,vay=Math.cos(A.h)*A.v,vbx=Math.sin(hb)*vb,vby=Math.cos(hb)*vb,rx=B.x-A.x,ry=B.y-A.y,wx=vbx-vax,wy=vby-vay,w2=wx*wx+wy*wy;
+  let t=w2?-(rx*wx+ry*wy)/w2:0;if(t<0)t=0;const d=Math.hypot(rx+wx*t,ry+wy*t);return{t,d,vax,vay,vbx,vby}}
+function updAtc(){$('oHdg').textContent=(+$('slHdg').value>0?'+':'')+$('slHdg').value+'°';$('oSpd').textContent=(+$('slSpd').value>0?'+':'')+$('slSpd').value+' %';
+  const q=cpa();$('rAtcD').textContent=fr(q.d,1)+' km';$('rAtcD').style.color=q.d<9.26?'var(--hot)':'var(--ok)';$('rAtcT').textContent=fr(q.t/60,1)+' min';drawAtc()}
+function drawAtc(){const cv=$('cvAtc'),[c,w,h]=fit(cv),p=PAL(),sc=Math.min(w,h)/170,X=x=>w/2+x*sc,Y=y=>h/2-y*sc,q=cpa(),t=ATC.t;
+  c.fillStyle=p.scope;c.fillRect(0,0,w,h);c.strokeStyle='rgba(90,209,255,.15)';for(let i=-80;i<=80;i+=20){c.beginPath();c.moveTo(X(i),0);c.lineTo(X(i),h);c.stroke();c.beginPath();c.moveTo(0,Y(i));c.lineTo(w,Y(i));c.stroke()}
+  const ax=ATC.A.x+q.vax*t,ay=ATC.A.y+q.vay*t,bx=ATC.B.x+q.vbx*t,by=ATC.B.y+q.vby*t,T=900;
+  const tr=(x,y,vx,vy,col)=>{c.strokeStyle=col;c.setLineDash([5,5]);c.beginPath();c.moveTo(X(x),Y(y));c.lineTo(X(x+vx*T),Y(y+vy*T));c.stroke();c.setLineDash([])};
+  tr(ax,ay,q.vax,q.vay,'#7cf3ff');tr(bx,by,q.vbx,q.vby,p.hot);
+  const pa=[ATC.A.x+q.vax*q.t,ATC.A.y+q.vay*q.t],pb=[ATC.B.x+q.vbx*q.t,ATC.B.y+q.vby*q.t];
+  if(q.t>t){c.strokeStyle=q.d<9.26?p.hot:'#7cf3ff';c.lineWidth=2;c.beginPath();c.moveTo(X(pa[0]),Y(pa[1]));c.lineTo(X(pb[0]),Y(pb[1]));c.stroke();c.lineWidth=1;c.beginPath();c.arc(X(pa[0]),Y(pa[1]),9.26*sc/2,0,Math.PI*2);c.stroke()}
+  const plane=(x,y,vx,vy,col,n)=>{c.save();c.translate(X(x),Y(y));c.rotate(Math.atan2(vx,vy));c.fillStyle=col;c.beginPath();c.moveTo(0,-10);c.lineTo(7,8);c.lineTo(0,4);c.lineTo(-7,8);c.closePath();c.fill();c.restore();c.fillStyle=col;c.font='12px Inter';c.fillText(n,X(x)+10,Y(y)-10)};
+  plane(ax,ay,q.vax,q.vay,'#7cf3ff','AFR27 · FL350');plane(bx,by,q.vbx,q.vby,p.hot,'BAW61 · FL350');
+  c.fillStyle='rgba(191,239,255,.7)';c.fillText('grille : 20 km · cercle : 5 NM',8,h-8);
+  const dn=Math.hypot(ax-bx,ay-by);if(ATC.run){c.fillStyle=dn<9.26?p.hot:'#bfefff';c.fillText('distance actuelle : '+fr(dn,1)+' km',8,16)}}
+$('slHdg').addEventListener('input',updAtc);$('slSpd').addEventListener('input',updAtc);
+$('btAtcNew').addEventListener('click',newAtc);
+$('btAtcGo').addEventListener('click',()=>{if(ATC.run)return;const q=cpa(),end=Math.max(q.t+120,300);ATC.run=true;ATC.t=0;let minD=1e9;const t0=performance.now(),dur=RM?0:7000;
+  const step=()=>{const k=dur?Math.min(1,(performance.now()-t0)/dur):1;ATC.t=k*end;const c2=cpa(),dn=Math.hypot(ATC.A.x+c2.vax*ATC.t-ATC.B.x-c2.vbx*ATC.t,ATC.A.y+c2.vay*ATC.t-ATC.B.y-c2.vby*ATC.t);minD=Math.min(minD,dn,k===1?c2.d:1e9);drawAtc();
+    if(k<1)requestAnimationFrame(step);else{ATC.run=false;const dev=Math.abs(+$('slHdg').value);
+      if(c2.d>=9.26){if(!ATC.done){atcScore++;ATC.done=true}$('rAtcS').textContent=atcScore;$('atcSay').textContent=`Séparation respectée : ${fr(c2.d,1)} km au plus près, avec un changement de cap de ${dev}°. ${dev<=15?'Belle économie de carburant !':'Essaie avec une déviation plus petite.'}`;$('atcSay').className='say good'}
+      else{$('atcSay').textContent=`Perte de séparation : seulement ${fr(c2.d,1)} km entre les deux avions. Modifie le cap ou la vitesse et relance.`;$('atcSay').className='say bad'}
+      ATC.t=0;drawAtc()}};step()});
+
+/* ================= 4.2 chute libre ================= */
+function fall(m,CdA,h0,air=true){let h=h0,v=0,t=0,vm=0,hm=h0;const T=[],V=[];while(h>2500&&t<900){const rho=air?1.225*Math.exp(-h/7000):0,a=9.81-.5*rho*CdA*v*v/m;v+=a*.25;h-=v*.25;t+=.25;if(v>vm){vm=v;hm=h}if(t%2<.25){T.push(t);V.push(v*3.6)}}return{T,V,vm,hm,t}}
+function drawFall(){const m=+$('slM').value,cd=+$('slCd').value,h0=+$('slH0').value*1000;$('oM').textContent=m+' kg';$('oCd').textContent=fr(cd,2)+' m²';$('oH0').textContent=fr(h0/1000,0)+' km';
+  const r=fall(m,cd,h0),cv=$('cvFall'),[c,w,h]=fit(cv),p=PAL(),L=48,B=h-28,T=10,Rg=w-12,tm=Math.max(60,Math.ceil(r.t/60)*60),X=t=>L+(Rg-L)*t/tm,Y=v=>B-(B-T)*v/1600;
+  c.clearRect(0,0,w,h);c.font='12px Inter';c.strokeStyle=p.grid;c.fillStyle=p.mute;for(let t=0;t<=tm;t+=60){c.beginPath();c.moveTo(X(t),T);c.lineTo(X(t),B);c.stroke();c.fillText(t+' s',X(t)-10,B+16)}
+  for(let v=0;v<=1600;v+=400){c.beginPath();c.moveTo(L,Y(v));c.lineTo(Rg,Y(v));c.stroke();c.fillText(v,8,Y(v)+4)}c.fillText('vitesse (km/h)',L+4,T+12);
+  c.strokeStyle=p.gold;c.setLineDash([6,5]);c.beginPath();c.moveTo(L,Y(1357.6));c.lineTo(Rg,Y(1357.6));c.stroke();c.setLineDash([]);c.fillStyle=p.gold;c.fillText('record : 1 357,6 km/h',Rg-150,Y(1357.6)-6);
+  c.strokeStyle=p.cob;c.lineWidth=2.5;c.beginPath();r.T.forEach((t,i)=>c[i?'lineTo':'moveTo'](X(t),Y(r.V[i])));c.stroke();c.lineWidth=1;
+  $('rFallV').textContent=fr(r.vm*3.6,0)+' km/h';$('rFallH').textContent=fr(r.hm/1000,1)+' km d\'altitude'}
+['slM','slCd','slH0'].forEach(i=>$(i).addEventListener('input',drawFall));
+
+/* ================= 5.1 canon de Newton ================= */
+let orbPath=null,orbAnim=0;
+function shoot(){const GM=3.986e14,Re=6371e3,v0=+$('slV0').value*1000;let x=0,y=Re+400e3,vx=v0,vy=0,ang=0,prev=Math.atan2(x,y),res='';const pts=[[x,y]];
+  for(let i=0;i<20000;i++){const r=Math.hypot(x,y);if(r<Re){res='crash';break}if(r>12*Re){res='escape';break}const a=-GM/r**3;vx+=a*x*5;vy+=a*y*5;x+=vx*5;y+=vy*5;const th=Math.atan2(x,y);let d=th-prev;if(d<-Math.PI)d+=2*Math.PI;if(d>Math.PI)d-=2*Math.PI;ang+=d;prev=th;if(i%6===0)pts.push([x,y]);if(ang>=2*Math.PI){res='orbit';pts.push([x,y]);break}}
+  if(!res)res='orbit';orbPath={pts,res,n:0};const vc=Math.sqrt(GM/(Re+400e3))/1000;
+  $('orbSay').textContent=res==='crash'?`Retombé au sol : il faut au moins ${fr(vc,1)} km/s pour faire le tour.`:res==='orbit'?(Math.abs(v0/1000-vc)<.15?'Orbite presque circulaire : c\'est la vitesse orbitale !':'En orbite ! L\'orbite est une ellipse : le boulet s\'éloigne puis revient.'):'Le boulet s\'échappe de l\'attraction terrestre (vitesse de libération dépassée).';
+  $('orbSay').className='say '+(res==='crash'?'bad':'good');cancelAnimationFrame(orbAnim);const go=()=>{orbPath.n=Math.min(orbPath.pts.length,orbPath.n+(RM?1e9:Math.ceil(orbPath.pts.length/120)));drawOrb();if(orbPath.n<orbPath.pts.length)orbAnim=requestAnimationFrame(go)};go()}
+function drawOrb(){const cv=$('cvOrb'),[c,w,h]=fit(cv),p=PAL(),Re=6371e3,sc=Math.min(w,h)/2/(Re*3.2),X=x=>w/2+x*sc,Y=y=>h/2+Re*1.3*sc-y*sc;$('oV0').textContent=fr(+$('slV0').value,1)+' km/s';
+  c.fillStyle=p.scope;c.fillRect(0,0,w,h);const g=c.createRadialGradient(X(-Re*.3),Y(Re*.3),Re*sc*.1,X(0),Y(0),Re*sc);g.addColorStop(0,'#3d7bff');g.addColorStop(1,'#123a8f');c.fillStyle=g;c.beginPath();c.arc(X(0),Y(0),Re*sc,0,Math.PI*2);c.fill();
+  c.fillStyle='#bfefff';c.beginPath();c.moveTo(X(-500e3),Y(Re-50e3));c.lineTo(X(0),Y(Re+400e3));c.lineTo(X(500e3),Y(Re-50e3));c.fill();
+  if(orbPath){c.strokeStyle='#ffcf33';c.lineWidth=2;c.beginPath();orbPath.pts.slice(0,orbPath.n).forEach(([x,y],i)=>c[i?'lineTo':'moveTo'](X(x),Y(y)));c.stroke();const q=orbPath.pts[Math.max(0,orbPath.n-1)];c.fillStyle='#ff7a45';c.beginPath();c.arc(X(q[0]),Y(q[1]),5,0,Math.PI*2);c.fill()}
+  c.fillStyle='#bfefff';c.font='12px Inter';c.fillText('montagne (très exagérée) : départ à 400 km',8,16)}
+$('slV0').addEventListener('input',()=>{orbPath=null;drawOrb()});$('btOrb').addEventListener('click',shoot);
+
+/* ================= 5.2 DART ================= */
+function dart(){const m=+$('slDm').value,u=+$('slDu').value*1000,b=+$('slDb').value,D=+$('slDd').value,y=+$('slDy').value;
+  $('oDm').textContent=fr(m,0)+' kg';$('oDu').textContent=fr(u/1000,1)+' km/s';$('oDb').textContent=fr(b,1);$('oDd').textContent=D+' m';$('oDy').textContent=y+' an'+(y>1?'s':'');
+  const M=4/3*Math.PI*(D/2)**3*2400,dv=b*m*u/M,E=.5*m*u*u,dx=3*dv*y*3.156e7/1000,ok=dx>6371;
+  $('rDE').textContent=fr(E/1e9,2)+' GJ';$('rDM').textContent=fr(M/1e9,2)+' milliards de kg';$('rDV').textContent=fr(dv*1000,2)+' mm/s';$('rDX').textContent=fr(dx,0)+' km';
+  const pct=Math.min(100,dx/12742*100),p=PAL();
+  $('dartBar').innerHTML=`<div style="font-size:13px;color:var(--mute);margin-bottom:4px">Décalage comparé au diamètre de la Terre (12 742 km)</div><div style="position:relative;height:22px;background:var(--pale);border-radius:11px;overflow:hidden"><div style="position:absolute;inset:0 auto 0 0;width:${pct}%;background:${ok?p.cob:p.hot}"></div><div style="position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--ink)"></div></div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mute)"><span>0</span><span>rayon de la Terre</span><span>diamètre</span></div>`;
+  $('dartSay').textContent=ok?'Avec ces réglages, le décalage dépasse le rayon de la Terre : une déviation de ce type pourrait faire passer l\'astéroïde à côté (modèle très simplifié).':'Décalage trop faible ici : il faudrait agir plus tôt, ou avec une sonde plus lourde ou plus rapide.';$('dartSay').className='say '+(ok?'good':'bad')}
+['slDm','slDu','slDb','slDd','slDy'].forEach(i=>$(i).addEventListener('input',dart));
+
+/* ================= vidéos ================= */
+const PLAY='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg>';
+const VIDS={
+j1:[['d','Radars de contrôle aérien STAR NG et TRAC NG','Thales','https://www.thalesgroup.com/en/node/2740865'],['d','Le métier de contrôleur aérien','ONISEP','https://www.onisep.fr/Ressources/Univers-Metier/Metiers/controleur-aerien-controleuse-aerienne'],['v','Vidéos métiers de la navigation aérienne (DSNA)','Ministère','https://www.ecologie.gouv.fr/politiques-publiques/metiers-navigation-aerienne'],['d','L\'horizon radar expliqué','Wikipédia (en anglais)','https://en.wikipedia.org/wiki/Radar_horizon']],
+j2:[['v','Kezako : l\'effet Doppler permet de mesurer la vitesse','Futura Sciences','https://www.futura-sciences.com/sciences/videos/kezako-effet-doppler-permet-mesurer-vitesse-objets-2481/'],['v','Lire graphiquement un nombre dérivé','Yvan Monka','https://youtu.be/f7AuwNAagAQ'],['v','Calculer un nombre dérivé','Yvan Monka','https://youtu.be/UmT0Gov6yyE'],['d','STAR NG, le radar d\'approche','Thales','https://thalesgroup.com/en/worldwide/aerospace/star-ng']],
+j3:[['d','RSM NG, le radar secondaire','Thales','https://www.thalesgroup.com/en/rsm-ng-0'],['v','Voir les avions en temps réel','Flightradar24','https://www.flightradar24.com/'],['d','Normes de séparation des avions','SKYbrary (en anglais)','https://skybrary.aero/articles/separation-standards']],
+j4:[['d','TopSky-ATC, le système de contrôle aérien','Thales','https://www.thalesgroup.com/en/solutions-catalogue/civil-aviation/airspace-management/topsky-atc'],['v','La chute libre supersonique de Felix Baumgartner','Futura Sciences','https://www.futura-sciences.com/sciences/actualites/aeronautique-video-chute-libre-supersonique-felix-baumgartner-1300-km-h-41890/'],['d','Les chiffres clés du saut Red Bull Stratos','Red Bull','https://www.redbull.com/fr-fr/stratos-saut-stratosphere-chiffres']],
+j5:[['v','Les dernières images de DART avant l\'impact','NASA','https://www.nasa.gov/missions/dart/darts-final-images-prior-to-impact/'],['v','Hubble observe les débris après l\'impact','NASA SVS','https://svs.gsfc.nasa.gov/14215/'],['v','Hera, la mission qui va voir le cratère de DART','ESA','https://esa.int/esatv/Videos/2024/09/Hera_planetary_defence_mission_solving_asteroid_mysteries'],['d','La mission Hera expliquée','CNES','https://cnes.fr/projets/hera'],['d','Sentinel-1 : chiffres clés','ESA','https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-1/Facts_and_figures'],['d','Pourquoi un satellite ne retombe pas ?','CNES (PDF)','https://cnes.fr/sites/default/files/2024-07/argonautica-orbite-vpdf.pdf']]
+};
+document.querySelectorAll('[data-vids]').forEach(b=>{b.innerHTML=VIDS[b.dataset.vids].map(([k,t,s,u])=>`<a href="${u}" target="_blank" rel="noopener"><span class="ic ${k==='d'?'doc':''}">${k==='d'?'<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1h4l2 2v6H2z"/></svg>':PLAY}</span><span><b>${t}</b><small>${k==='d'?'Lecture':'Vidéo'} · ${s}</small></span></a>`).join('')});
+
+/* ================= pauses vidéo ================= */
+P.seen=P.seen||{};
+document.querySelectorAll('.pv').forEach(el=>{const id=el.dataset.yt,t=el.dataset.title,b=document.createElement('button'),a=document.createElement('a');
+  b.type='button';b.className='play';b.setAttribute('aria-label','Lire la vidéo : '+t);b.style.backgroundImage=`url("https://i.ytimg.com/vi/${id}/hqdefault.jpg")`;
+  b.innerHTML=`<span>${PLAY}</span><em></em>`;b.querySelector('em').textContent=t;
+  a.className='yt';a.href='https://www.youtube.com/watch?v='+id;a.target='_blank';a.rel='noopener';a.textContent='Ouvrir sur YouTube';
+  b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;f.title=t;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f)});
+  el.append(b,a)});
+document.querySelectorAll('[data-seen]').forEach(b=>{const id=b.dataset.seen,set=v=>{b.setAttribute('aria-pressed',v?'true':'false');b.textContent=v?'Vue ✓':'J\'ai regardé'};set(P.seen[id]);
+  b.addEventListener('click',()=>{P.seen[id]=!P.seen[id];if(!P.seen[id])delete P.seen[id];save();set(P.seen[id]);progress()})});
+
+/* ================= Python ================= */
+const PY={
+j1:{task:"Complète la ligne marquée « À TOI » pour calculer la distance d en mètres. Puis clique sur Exécuter : le programme affiche un tableau et trace la courbe. Bonus : ajoute 1 235 µs (limite du STAR NG) à la liste.",
+code:`# Calcul des distances à partir des temps d'écho
+c = 3e8                     # vitesse de la lumière (m/s)
+temps_us = [100, 250, 400, 640, 900, 1000]   # temps aller-retour (µs)
+
+distances_km = []
+for t in temps_us:
+    t_s = t * 1e-6          # conversion en secondes
+    d = 0                   # À TOI : calcule la distance en mètres
+    distances_km.append(d / 1000)
+    print(t, "µs  ->", round(d / 1000, 1), "km")
+
+trace(temps_us, distances_km, "distance")
+axes("temps d'écho (µs)", "distance (km)")`,
+sol:`c = 3e8
+temps_us = [100, 250, 400, 640, 900, 1000, 1235]
+distances_km = []
+for t in temps_us:
+    t_s = t * 1e-6
+    d = c * t_s / 2
+    distances_km.append(d / 1000)
+    print(t, "µs  ->", round(d / 1000, 1), "km")
+trace(temps_us, distances_km, "distance")
+axes("temps d'écho (µs)", "distance (km)")`},
+j2:{task:"Complète la vitesse moyenne entre t et t + dt. Compare ta courbe à la vitesse exacte 2t. Essaie dt = 1, puis 0.1, puis 0.01 : que remarques-tu ?",
+code:`# Dérivée numérique : vitesse d'un avion au décollage
+def x(t):
+    return t ** 2           # position (m) au temps t (s)
+
+dt = 1.0                    # petit intervalle (essaie 0.1 puis 0.01)
+temps, vitesses = [], []
+t = 0
+while t <= 40:
+    v = 0                   # À TOI : vitesse moyenne entre t et t + dt
+    temps.append(t)
+    vitesses.append(v)
+    t = t + 1
+
+trace(temps, vitesses, "vitesse calculée")
+trace(temps, [2 * s for s in temps], "vitesse exacte 2t")
+axes("temps (s)", "vitesse (m/s)")
+print("Vitesse à t = 40 s :", round(vitesses[-1], 3), "m/s, soit", round(vitesses[-1] * 3.6), "km/h")`,
+sol:`def x(t):
+    return t ** 2
+dt = 0.01
+temps, vitesses = [], []
+t = 0
+while t <= 40:
+    v = (x(t + dt) - x(t)) / dt
+    temps.append(t)
+    vitesses.append(v)
+    t = t + 1
+trace(temps, vitesses, "vitesse calculée")
+trace(temps, [2 * s for s in temps], "vitesse exacte 2t")
+axes("temps (s)", "vitesse (m/s)")
+print("Vitesse à t = 40 s :", round(vitesses[-1], 3), "m/s")
+# Plus dt est petit, plus on se rapproche de la vraie dérivée 2t (erreur = dt).`},
+j3:{task:"1) Complète vN avec le premier et le dernier plot. 2) Lance plusieurs fois : les valeurs changent à cause du hasard. 3) Bonus : décommente le test de Monte-Carlo en bas pour mesurer l'erreur moyenne de chaque méthode sur 1 000 essais.",
+code:`import random
+# Un avion vole à 250 m/s. Le radar mesure sa position toutes les 4 s, avec une erreur.
+v_vraie = 250
+sigma = 150                 # erreur typique d'une mesure (m)
+temps = [4 * k for k in range(15)]
+mesures = [v_vraie * t + random.gauss(0, sigma) for t in temps]
+
+v2 = (mesures[-1] - mesures[-2]) / 4    # avec les 2 derniers plots
+vN = 0                      # À TOI : avec le premier et le dernier plot
+print("Avec 2 plots :", round(v2), "m/s")
+print("Avec le 1er et le dernier :", round(vN), "m/s")
+
+points(temps, mesures, "mesures radar")
+trace(temps, [v_vraie * t for t in temps], "vraie trajectoire")
+axes("temps (s)", "position (m)")
+
+# --- Bonus : test de Monte-Carlo (enlève les # pour l'activer) ---
+# erreurs2, erreursN = [], []
+# for essai in range(1000):
+#     m = [v_vraie * t + random.gauss(0, sigma) for t in temps]
+#     erreurs2.append(abs((m[-1] - m[-2]) / 4 - v_vraie))
+#     erreursN.append(abs((m[-1] - m[0]) / (temps[-1] - temps[0]) - v_vraie))
+# print("Erreur moyenne avec 2 plots :", round(sum(erreurs2) / 1000, 1), "m/s")
+# print("Erreur moyenne avec le 1er et le dernier :", round(sum(erreursN) / 1000, 1), "m/s")`,
+sol:`import random
+v_vraie = 250
+sigma = 150
+temps = [4 * k for k in range(15)]
+mesures = [v_vraie * t + random.gauss(0, sigma) for t in temps]
+v2 = (mesures[-1] - mesures[-2]) / 4
+vN = (mesures[-1] - mesures[0]) / (temps[-1] - temps[0])
+print("Avec 2 plots :", round(v2), "m/s")
+print("Avec le 1er et le dernier :", round(vN), "m/s")
+points(temps, mesures, "mesures radar")
+trace(temps, [v_vraie * t for t in temps], "vraie trajectoire")
+axes("temps (s)", "position (m)")
+erreurs2, erreursN = [], []
+for essai in range(1000):
+    m = [v_vraie * t + random.gauss(0, sigma) for t in temps]
+    erreurs2.append(abs((m[-1] - m[-2]) / 4 - v_vraie))
+    erreursN.append(abs((m[-1] - m[0]) / (temps[-1] - temps[0]) - v_vraie))
+print("Erreur moyenne avec 2 plots :", round(sum(erreurs2) / 1000, 1), "m/s")
+print("Erreur moyenne avec le 1er et le dernier :", round(sum(erreursN) / 1000, 1), "m/s")`},
+j4:{task:"Complète la mise à jour de v puis de h (méthode d'Euler). La vitesse maximale doit tomber près du record (1 357,6 km/h). Bonus : quand h passe sous 2 500 m, ouvre le parachute en mettant CdA = 25.",
+code:`import math
+# Saut de Felix Baumgartner : simulation pas à pas (méthode d'Euler)
+g = 9.81                    # pesanteur (m/s²)
+m = 110                     # masse avec la combinaison (kg)
+CdA = 0.6                   # surface de traînée (m²)
+h = 39000                   # altitude de départ (m)
+v = 0                       # vitesse vers le bas (m/s)
+dt = 0.5                    # pas de temps (s)
+t = 0
+T, V = [], []
+while h > 2500 and t < 600:
+    rho = 1.225 * math.exp(-h / 7000)       # densité de l'air (kg/m³)
+    traine = 0.5 * rho * CdA * v ** 2       # frottement de l'air (N)
+    a = g - traine / m                      # accélération (m/s²)
+    v = v                   # À TOI : nouvelle vitesse
+    h = h                   # À TOI : nouvelle altitude
+    t = t + dt
+    T.append(t)
+    V.append(v * 3.6)
+
+print("Vitesse maximale :", round(max(V)), "km/h")
+print("Durée de la chute libre :", round(t), "s")
+trace(T, V, "vitesse (km/h)")
+axes("temps (s)", "vitesse (km/h)")`,
+sol:`import math
+g = 9.81
+m = 110
+CdA = 0.6
+h = 39000
+v = 0
+dt = 0.5
+t = 0
+T, V = [], []
+while h > 2500 and t < 600:
+    rho = 1.225 * math.exp(-h / 7000)
+    traine = 0.5 * rho * CdA * v ** 2
+    a = g - traine / m
+    v = v + a * dt
+    h = h - v * dt
+    t = t + dt
+    T.append(t)
+    V.append(v * 3.6)
+print("Vitesse maximale :", round(max(V)), "km/h")
+print("Durée de la chute libre :", round(t), "s")
+trace(T, V, "vitesse (km/h)")
+axes("temps (s)", "vitesse (km/h)")`},
+j5:{task:"Complète la mise à jour de la vitesse puis de la position. Le programme mesure la durée d'un tour : avec v = 7 500 m/s à 693 km d'altitude, tu dois retrouver environ 98,7 minutes, la vraie période de Sentinel-1. Essaie aussi 6 000 et 9 000 m/s.",
+code:`import math
+# Orbite du satellite Sentinel-1 (Thales Alenia Space), simulée pas à pas
+GM = 3.986e14               # gravitation × masse de la Terre (m³/s²)
+R = 6371e3                  # rayon de la Terre (m)
+x, y = 0, R + 693e3         # départ à 693 km d'altitude
+vx, vy = 7500, 0            # vitesse horizontale (m/s)
+dt = 5                      # pas de temps (s)
+X, Y = [x / 1000], [y / 1000]
+t, angle, ancien = 0, 0, math.atan2(x, y)
+while t < 20000:
+    r = math.sqrt(x * x + y * y)
+    if r < R:
+        print("Retombé sur Terre après", round(t / 60, 1), "min")
+        break
+    ax = -GM * x / r ** 3   # accélération vers le centre de la Terre
+    ay = -GM * y / r ** 3
+    # À TOI : mets à jour vx et vy avec ax, ay, puis x et y avec vx, vy
+    t = t + dt
+    X.append(x / 1000)
+    Y.append(y / 1000)
+    a = math.atan2(x, y)
+    d = (a - ancien + math.pi) % (2 * math.pi) - math.pi
+    angle, ancien = angle + d, a
+    if angle >= 2 * math.pi:
+        print("Un tour complet en", round(t / 60, 1), "minutes (réel : 98,7 min)")
+        break
+
+cercle = [i * 2 * math.pi / 120 for i in range(121)]
+trace([R / 1000 * math.sin(a) for a in cercle], [R / 1000 * math.cos(a) for a in cercle], "Terre")
+trace(X, Y, "satellite")
+orthonorme()
+axes("x (km)", "y (km)")`,
+sol:`import math
+GM = 3.986e14
+R = 6371e3
+x, y = 0, R + 693e3
+vx, vy = 7500, 0
+dt = 5
+X, Y = [x / 1000], [y / 1000]
+t, angle, ancien = 0, 0, math.atan2(x, y)
+while t < 20000:
+    r = math.sqrt(x * x + y * y)
+    if r < R:
+        print("Retombé sur Terre après", round(t / 60, 1), "min")
+        break
+    ax = -GM * x / r ** 3
+    ay = -GM * y / r ** 3
+    vx = vx + ax * dt
+    vy = vy + ay * dt
+    x = x + vx * dt
+    y = y + vy * dt
+    t = t + dt
+    X.append(x / 1000)
+    Y.append(y / 1000)
+    a = math.atan2(x, y)
+    d = (a - ancien + math.pi) % (2 * math.pi) - math.pi
+    angle, ancien = angle + d, a
+    if angle >= 2 * math.pi:
+        print("Un tour complet en", round(t / 60, 1), "minutes (réel : 98,7 min)")
+        break
+cercle = [i * 2 * math.pi / 120 for i in range(121)]
+trace([R / 1000 * math.sin(a) for a in cercle], [R / 1000 * math.cos(a) for a in cercle], "Terre")
+trace(X, Y, "satellite")
+orthonorme()
+axes("x (km)", "y (km)")`}
+};
+const PYV='0.26.4',PYURL=`https://cdn.jsdelivr.net/pyodide/v${PYV}/full/`;
+let pyP=null,VIZ={s:[],ax:['',''],eq:false};
+window.vizAdd=(x,y,n,k)=>{VIZ.s.push({x:Array.from(x),y:Array.from(y),n:String(n||''),k})};
+window.vizAxes=(a,b)=>{VIZ.ax=[String(a),String(b)]};window.vizEqual=()=>{VIZ.eq=true};
+const PRE=`import js
+from pyodide.ffi import to_js
+def trace(x, y, nom=""):
+    js.vizAdd(to_js([float(v) for v in x]), to_js([float(v) for v in y]), str(nom), "l")
+def points(x, y, nom=""):
+    js.vizAdd(to_js([float(v) for v in x]), to_js([float(v) for v in y]), str(nom), "p")
+def axes(nx="", ny=""):
+    js.vizAxes(str(nx), str(ny))
+def orthonorme():
+    js.vizEqual()
+`;
+function loadPy(st){if(pyP)return pyP;pyP=new Promise((res,rej)=>{st('Chargement de Python dans le navigateur (environ 10 Mo, une seule fois)…');const s=document.createElement('script');s.src=PYURL+'pyodide.js';s.onload=async()=>{try{const py=await window.loadPyodide({indexURL:PYURL});await py.runPythonAsync(PRE);res(py)}catch(e){rej(e)}};s.onerror=()=>rej(new Error('script'));document.head.appendChild(s)});pyP.catch(()=>{pyP=null});return pyP}
+function plot(cv){const[c,w,h]=fit(cv),p=PAL(),cols=[p.cob,p.hot,p.gold,p.ink];c.clearRect(0,0,w,h);
+  if(!VIZ.s.length){c.fillStyle=p.mute;c.font='14px Inter';c.fillText('Aucune courbe : utilise trace(x, y) dans ton code.',14,28);return}
+  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;VIZ.s.forEach(s=>{s.x.forEach(v=>{if(isFinite(v)){x0=Math.min(x0,v);x1=Math.max(x1,v)}});s.y.forEach(v=>{if(isFinite(v)){y0=Math.min(y0,v);y1=Math.max(y1,v)}})});
+  if(x0===x1){x0-=1;x1+=1}if(y0===y1){y0-=1;y1+=1}const L=56,B=h-34,T=14,Rg=w-14;
+  if(VIZ.eq){const sx=(Rg-L)/(x1-x0),sy=(B-T)/(y1-y0),s=Math.min(sx,sy),cxm=(x0+x1)/2,cym=(y0+y1)/2;x0=cxm-(Rg-L)/s/2;x1=cxm+(Rg-L)/s/2;y0=cym-(B-T)/s/2;y1=cym+(B-T)/s/2}
+  else{const py=(y1-y0)*.06;y0-=py;y1+=py}
+  const X=v=>L+(Rg-L)*(v-x0)/(x1-x0),Y=v=>B-(B-T)*(v-y0)/(y1-y0);
+  const tick=(a,b)=>{const r=(b-a)/5,m=Math.pow(10,Math.floor(Math.log10(r))),st=[1,2,5,10].map(k=>k*m).find(k=>k>=r);const o=[];for(let v=Math.ceil(a/st)*st;v<=b+1e-9;v+=st)o.push(+v.toPrecision(10));return o};
+  c.font='12px Inter';c.strokeStyle=p.grid;c.fillStyle=p.mute;tick(x0,x1).forEach(v=>{c.beginPath();c.moveTo(X(v),T);c.lineTo(X(v),B);c.stroke();c.fillText(fr(v,3),X(v)-10,B+15)});
+  tick(y0,y1).forEach(v=>{c.beginPath();c.moveTo(L,Y(v));c.lineTo(Rg,Y(v));c.stroke();const t=fr(v,3);c.fillText(t,L-6-c.measureText(t).width,Y(v)+4)});
+  c.fillText(VIZ.ax[0],Rg-c.measureText(VIZ.ax[0]).width,B+30);c.fillText(VIZ.ax[1],L+4,T+12);
+  c.save();c.beginPath();c.rect(L,T,Rg-L,B-T);c.clip();
+  VIZ.s.forEach((s,i)=>{const col=cols[i%4];c.strokeStyle=col;c.fillStyle=col;c.lineWidth=2.2;
+    if(s.k==='p')s.x.forEach((v,j)=>{c.beginPath();c.arc(X(v),Y(s.y[j]),3.5,0,Math.PI*2);c.fill()});
+    else{c.beginPath();let f=true;s.x.forEach((v,j)=>{if(!isFinite(v)||!isFinite(s.y[j])){f=true;return}c[f?'moveTo':'lineTo'](X(v),Y(s.y[j]));f=false});c.stroke()}});
+  c.restore();let ly=T+30;VIZ.s.forEach((s,i)=>{if(!s.n)return;c.fillStyle=cols[i%4];c.font='600 12px Inter';const tw=c.measureText(s.n).width;c.fillText(s.n,Rg-tw-6,ly);ly+=16})}
+const FR_ERR=[[/NameError: name '(\w+)'/,'la variable « $1 » n\'existe pas (faute de frappe ?)'],[/IndentationError/,'problème d\'indentation : les lignes d\'un même bloc doivent avoir le même décalage (4 espaces)'],[/SyntaxError/,'erreur de syntaxe : vérifie les parenthèses, les deux-points « : » et les guillemets'],[/ZeroDivisionError/,'division par zéro'],[/TypeError/,'opération entre des types incompatibles (texte et nombre ?)']];
+document.querySelectorAll('[data-py]').forEach(box=>{const k=box.dataset.py,D=PY[k];
+  box.innerHTML=`<div class="top"><h4>Éditeur Python</h4><span class="st">Le code s'exécute dans ton navigateur</span></div><div class="body"><div class="ed"><p class="task">${D.task}</p><textarea spellcheck="false" aria-label="Code Python"></textarea><div class="btns"><button class="btn pri" data-a="run" type="button">Exécuter</button><button class="btn" data-a="reset" type="button">Recommencer</button><button class="btn" data-a="sol" type="button">Voir une solution</button></div></div><div class="out"><canvas height="300" aria-label="Graphique du programme"></canvas><span class="st" data-st>Clique sur Exécuter.</span><pre aria-label="Sortie du programme"></pre></div></div>`;
+  const ta=box.querySelector('textarea'),key='stage-py-'+k;let saved=null;try{saved=localStorage.getItem(key)}catch(e){}ta.value=saved||D.code;
+  ta.addEventListener('input',()=>{try{localStorage.setItem(key,ta.value)}catch(e){}});
+  ta.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=ta.selectionStart;ta.setRangeText('    ',a,ta.selectionEnd,'end')}});
+  const out=box.querySelector('pre'),st=box.querySelector('[data-st]'),cv=box.querySelector('canvas');
+  box.addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a;
+    if(a==='reset'){ta.value=D.code;try{localStorage.removeItem(key)}catch(e){}return}
+    if(a==='sol'){if(confirmSol(b)){ta.value=D.sol}return}
+    b.disabled=true;out.textContent='';out.className='';
+    try{const py=await loadPy(t=>st.textContent=t);st.textContent='Exécution…';VIZ={s:[],ax:['',''],eq:false};let buf='';
+      py.setStdout({batched:s=>{buf+=s+'\n'}});py.setStderr({batched:s=>{buf+=s+'\n'}});
+      await new Promise(r=>setTimeout(r,20));const t0=performance.now();await py.runPythonAsync(ta.value);out.textContent=buf||'(aucun affichage)';st.textContent='Terminé en '+fr((performance.now()-t0)/1000,2)+' s.';plot(cv)}
+    catch(err){const m=String(err&&err.message||err);if(m==='script'||/loadPyodide|fetch/i.test(m)&&!/Traceback/.test(m)){out.className='err';out.textContent='Impossible de charger Python ici (pas de connexion, ou ce lecteur bloque le chargement). Ouvre la page directement dans le navigateur.';st.textContent=''}
+      else{const lines=m.trim().split('\n'),last=lines[lines.length-1],ln=(m.match(/line (\d+)/g)||[]).pop();let fx='';for(const[r,t]of FR_ERR){const mm=last.match(r)||m.match(r);if(mm){fx=t.replace('$1',mm[1]||'');break}}
+        out.className='err';out.textContent=(fx?'En clair : '+fx+(ln?' ('+ln.replace('line','ligne')+')':'')+'.\n\n':'')+lines.slice(-4).join('\n');st.textContent='Erreur : corrige et relance.';plot(cv)}}
+    finally{b.disabled=false}});});
+function confirmSol(b){if(b.dataset.ok){delete b.dataset.ok;b.textContent='Voir une solution';return true}b.dataset.ok=1;b.textContent='Sûr ? Ça remplace ton code';setTimeout(()=>{if(b.dataset.ok){delete b.dataset.ok;b.textContent='Voir une solution'}},4000);return false}
+
+/* ================= démarrage ================= */
+function drawAll(){if(cur===1){drawPulse();drawHor();if(RM)drawPPI()}if(cur===2){drawDer();dv();if(RM||!dopOn)drawDop()}if(cur===3){drawPlots();drawTrk()}if(cur===4){updAtc();drawFall()}if(cur===5){drawOrb();dart()}}
+renderEx();newPlots();oneTrial();newAtc();$('oSig').textContent='150 m';$('oN').textContent='6';
+const ro=new ResizeObserver(()=>drawAll());ro.observe(document.querySelector('main'));
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',drawAll);
+new MutationObserver(drawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+route();
+}
+</script>
+</body>
+</html>

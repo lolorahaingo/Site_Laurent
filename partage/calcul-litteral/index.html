@@ -5,21 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Entraînement calcul littéral</title>
-<meta name="claude:search" content="Page d'exercices interactifs pour s'entraîner au calcul littéral : résoudre des équations en faisant la même opération des deux côtés, le signe moins devant une parenthèse, développer, identités remarquables, isoler une lettre dans une formule et fractions. Les exercices sont générés au hasard, la réponse tapée est vérifiée automatiquement et la correction s'affiche étape par étape. Fiche d'entraînement de maths niveau collège / lycée.">
+<meta name="claude:search" content="Jeu d'entraînement au calcul littéral pour lycéens : équations, signe moins devant une parenthèse, développer, identités remarquables, isoler une lettre et fractions. On gagne des XP, on monte de niveau, on enchaîne des combos, on débloque des badges et des étoiles, et un défi chrono de 90 secondes permet de battre son record. Exercices générés au hasard, vérification automatique et correction pas à pas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=Spectral:ital,wght@1,500&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1020);--ink:light-dark(#0d1424,#eef1fb);--mute:light-dark(#5b6479,#9aa3ba);--pale:light-dark(#eef2ff,#151b33);--rule:light-dark(#dde3f3,#26304f);--blue:light-dark(#1f4fff,#6f8cff);--red:light-dark(#d4002a,#ff5c7a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1020);--ink:light-dark(#0d1424,#eef1fb);--mute:light-dark(#5b6479,#9aa3ba);--pale:light-dark(#eef2ff,#151b33);--rule:light-dark(#dde3f3,#26304f);--blue:light-dark(#1f4fff,#6f8cff);--red:light-dark(#d4002a,#ff5c7a);--gold:#ffd23f;--goldink:light-dark(#7a5a00,#ffd23f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
 i{font-family:Spectral,Georgia,serif;font-style:italic;font-weight:500;font-size:1.08em}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;font-size:.9em}
 .fr>span{line-height:1.2;padding:0 .2em}.fr>span:first-child{border-bottom:2px solid currentColor}
-.band{padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-block:clamp(20px,3.5vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-button{font:600 16px Inter,sans-serif;cursor:pointer}
+button{font:600 16px Inter,sans-serif;cursor:pointer;color:inherit}
 button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -27,56 +28,124 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 <body>
 
 <style>
-header{background:var(--blue);color:#fff}
-:root[data-theme=dark] header,:root:not([data-theme=light]) header{background:#1f4fff}
-header h1{font-size:clamp(32px,5vw,52px)}
-header p{margin:.6em 0 0;max-width:66ch;opacity:.94}
+header{background:#1f4fff;color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);align-items:center}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+header h1{font-size:clamp(30px,4.6vw,48px)}
+header p{margin:.5em 0 0;max-width:58ch;opacity:.94}
+.player{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:rgba(0,0,0,.22);border-radius:18px;padding:16px}
+.lvl{width:74px;height:74px;border-radius:50%;background:var(--gold);color:#0d1424;display:grid;place-items:center;text-align:center;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 0 0 4px rgba(255,255,255,.25)}
+.lvl b{font:700 32px/1 "Space Grotesk",sans-serif}.lvl small{display:block;font-size:11px;font-weight:600;margin-top:-6px}
+.rank{font:700 22px "Space Grotesk",sans-serif}
+.xpbar{height:14px;border-radius:7px;background:rgba(255,255,255,.22);overflow:hidden;margin:6px 0 4px}
+.xpbar div{height:100%;background:var(--gold);width:0;transition:width .5s}
+.xptxt{font-size:14px;opacity:.9}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:rgba(255,255,255,.14);border-radius:14px;padding:4px 12px;font-size:14px}
+.chips b{font-family:"Space Grotesk",sans-serif}
+.chips .hot{background:var(--gold);color:#0d1424}
+.sound{grid-column:1/-1;justify-self:start;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:14px}
 </style>
-<header class="band"><div class="wrap">
+<header class="band"><div class="wrap top">
+<div>
 <h1>Calcul littéral : l'entraînement</h1>
-<p>Une équation, c'est une balance en équilibre : <b>ce que tu fais d'un côté, tu le fais de l'autre</b>. Tout le reste découle de cette idée. Prends les thèmes dans l'ordre et passe au suivant quand tu en réussis 4 sur 5 du premier coup.</p>
+<p>Une équation, c'est une balance : <b>ce que tu fais d'un côté, tu le fais de l'autre</b>. Chaque bonne réponse rapporte des XP, et enchaîner sans faute multiplie les points.</p>
+</div>
+<div class="player">
+<div class="lvl"><div><b id="lv">1</b><small>niveau</small></div></div>
+<div><div class="rank" id="rk"></div><div class="xpbar"><div id="xpb"></div></div><div class="xptxt" id="xpt"></div></div>
+<div class="chips" id="chips"></div>
+<button class="sound" id="snd" type="button" aria-pressed="false">Son : non</button>
+</div>
 </div></header>
 
 <style>
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:clamp(18px,3vw,28px)}
-.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--pale);color:var(--ink);white-space:nowrap}
+.modes{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.modes button{min-height:44px;padding:0 18px;border:0;background:transparent}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:clamp(16px,2.6vw,26px)}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--pale);white-space:nowrap}
 .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tabs small{font-weight:400;opacity:.75;margin-left:6px}
+.tabs button:disabled{opacity:.45;cursor:not-allowed}
+.st{color:var(--goldink);letter-spacing:1px;margin-left:6px}
+.tabs button[aria-pressed=true] .st{color:var(--gold)}
+.st .off{opacity:.3}
 .lab{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 @media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
-.card{border:2px solid var(--ink);border-radius:16px;padding:clamp(18px,3vw,32px)}
+.card{position:relative;border:2px solid var(--ink);border-radius:16px;padding:clamp(18px,3vw,32px)}
+.card.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.card.win{box-shadow:0 0 0 4px var(--gold)}
+.hud{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:16px}
+.hud .t{font:700 40px/1 "Space Grotesk",sans-serif;min-width:2.2em}
+.hud .t.low{color:var(--red)}
+.hud div span{display:block;font-size:13px;color:var(--mute)}
+.hud div b{font:700 26px "Space Grotesk",sans-serif}
+.tbar{flex:1 1 100%;height:8px;border-radius:4px;background:var(--rule);overflow:hidden}
+.tbar div{height:100%;background:var(--blue);width:100%}
+.combo{display:inline-block;font:700 15px "Space Grotesk",sans-serif;padding:4px 12px;border-radius:14px;background:var(--pale);color:var(--mute);margin-bottom:10px}
+.combo.on{background:var(--gold);color:#0d1424}
+.combo.big{animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.25)}}
 .ins{font:700 15px Inter,sans-serif;color:var(--blue);margin:0 0 10px}
 .q{font:500 clamp(28px,5vw,44px)/1.35 Inter,sans-serif;margin:0 0 22px;overflow-x:auto;white-space:nowrap;padding:4px 0}
 .ans{display:flex;gap:10px;flex-wrap:wrap}
 .ans input{flex:1 1 220px;font:500 20px Inter,sans-serif;min-height:52px;padding:0 14px;border:2px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink)}
 .ans input:focus{border-color:var(--blue)}
-.go{min-height:52px;padding:0 22px;border:0;border-radius:10px;background:var(--blue);color:#fff}
+.go{min-height:52px;padding:0 22px;border:0;border-radius:10px;background:var(--blue);color:#fff!important}
 .keys{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
-.keys button{min-width:44px;min-height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--pale);color:var(--ink);font:500 18px Inter,sans-serif}
+.keys button{min-width:44px;min-height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--pale);font:500 18px Inter,sans-serif}
 .help{font-size:14px;color:var(--mute);margin:6px 0 0}
 #fb{min-height:28px;margin:16px 0 0;font-weight:600}
 #fb.ok{color:var(--blue)}#fb.ko{color:var(--red)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.acts button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+.acts button,.big{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:var(--bg)}
+.big.main{background:var(--blue);border-color:var(--blue);color:#fff;min-height:52px;font-size:18px}
 #steps{margin:20px 0 0;padding:0 0 0 1.3em}
 #steps li{margin:0 0 14px;padding-left:4px}
-#steps p{margin:0 0 4px}
+#steps p,.miss p{margin:0 0 4px}
 .m{font:500 clamp(19px,2.6vw,24px)/1.6 Inter,sans-serif;overflow-x:auto;white-space:nowrap}
-.side h2{font-size:clamp(24px,3vw,30px);margin-bottom:12px}
-.rule{background:var(--pale);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
-.rule p{margin:0 0 10px}.rule p:last-child{margin:0}
-.rule .m{font-size:20px}
-.score{margin-top:20px}
-.score strong{font:700 44px "Space Grotesk",sans-serif;display:block;line-height:1}
-.score span{color:var(--mute);font-size:15px}
-.bar{height:10px;border-radius:5px;background:var(--rule);margin-top:10px;overflow:hidden}
-.bar div{height:100%;background:var(--blue);width:0}
-.reset{margin-top:10px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--rule);background:transparent;color:var(--mute);font-size:14px}
+.xp{position:absolute;right:24px;top:18px;font:700 26px "Space Grotesk",sans-serif;color:var(--goldink);pointer-events:none;animation:up 1.1s forwards}
+@keyframes up{to{transform:translateY(-36px);opacity:0}}
+.intro h2,.end h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.intro ul{padding-left:1.2em;margin:0 0 18px}
+.intro li{margin-bottom:6px}
+.rec{font-size:15px;color:var(--mute);margin:0 0 18px}
+.end .pts{font:700 clamp(56px,10vw,88px)/1 "Space Grotesk",sans-serif;color:var(--blue)}
+.end .nr{display:inline-block;background:var(--gold);color:#0d1424;font-weight:700;border-radius:14px;padding:4px 12px;margin:10px 0}
+.end .acts{margin:18px 0 24px}
+.miss details{border-top:1px solid var(--rule);padding:10px 0}
+.miss summary{cursor:pointer;font-size:18px}
+.miss ol{padding-left:1.3em}
 </style>
 <main class="band"><div class="wrap">
+<div class="modes" role="group" aria-label="Mode">
+<button type="button" id="mTrain" aria-pressed="true">Entraînement</button>
+<button type="button" id="mChrono" aria-pressed="false">Défi chrono</button>
+</div>
 <nav class="tabs" id="tabs" aria-label="Thèmes"></nav>
 <div class="lab">
-<section class="card" aria-live="polite">
+<section class="card" id="card" aria-live="polite">
+
+<div class="intro" id="intro" hidden>
+<h2>Défi chrono : 90 secondes</h2>
+<ul>
+<li>Réponds au maximum d'exercices du thème choisi avant la fin du temps.</li>
+<li>Chaque bonne réponse vaut 10 points, multipliés par ton combo (×1,5 dès 3 d'affilée, ×2 dès 5, ×3 dès 10).</li>
+<li>Une erreur ou un « Passer » casse le combo. Les corrections t'attendent à la fin.</li>
+</ul>
+<p class="rec" id="recIntro"></p>
+<button class="big main" id="go" type="button">C'est parti</button>
+</div>
+
+<div id="play">
+<div class="hud" id="hud" hidden>
+<div class="t" id="tm">90</div>
+<div><span>Points</span><b id="pts">0</b></div>
+<div><span>Bonnes réponses</span><b id="nok">0</b></div>
+<div class="tbar"><div id="tb"></div></div>
+</div>
+<span class="combo" id="cb"></span>
 <p class="ins" id="ins"></p>
 <p class="q" id="q"></p>
 <div class="ans">
@@ -89,20 +158,60 @@ header p{margin:.6em 0 0;max-width:66ch;opacity:.94}
 <div class="acts">
 <button id="show" type="button">Voir la correction</button>
 <button id="next" type="button">Nouvel exercice</button>
+<button id="skip" type="button" hidden>Passer</button>
 </div>
 <ol id="steps"></ol>
+</div>
+
+<div class="end" id="end" hidden>
+<h2>Temps écoulé !</h2>
+<div class="pts" id="ePts">0</div>
+<div id="eRec"></div>
+<p id="eTxt"></p>
+<div class="acts"><button class="big main" id="again" type="button">Rejouer</button><button class="big" id="back" type="button">Retour à l'entraînement</button></div>
+<div class="miss" id="eMiss"></div>
+</div>
 </section>
+
+<style>
+.side h2{font-size:clamp(24px,3vw,30px);margin-bottom:12px}
+.rule{background:var(--pale);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
+.rule p{margin:0 0 10px}.rule p:last-child{margin:0}
+.rule .m{font-size:20px}
+.prog{margin:22px 0 0;display:flex;align-items:center;gap:16px}
+.prog .big3{font-size:30px;letter-spacing:3px;color:var(--goldink)}
+.prog .big3 .off{opacity:.25}
+.prog p{margin:0;font-size:15px;color:var(--mute)}
+.prog b{color:var(--ink)}
+.side h3{font-size:20px;margin:28px 0 12px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bd{display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.3;color:var(--mute)}
+.bd b{display:block;color:var(--ink);font-size:14px}
+.medal{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif;background:var(--rule);color:var(--mute);border:2px dashed var(--mute)}
+.bd.on .medal{background:var(--gold);color:#0d1424;border:0;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.reset{margin-top:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--rule);background:transparent;color:var(--mute);font-size:14px}
+</style>
 <aside class="side">
 <h2 id="rt"></h2>
 <div class="rule" id="rule"></div>
-<div class="score">
-<strong id="sc"></strong><span id="scl"></span>
-<div class="bar"><div id="scb"></div></div>
-<button class="reset" id="reset" type="button">Remettre le score de ce thème à zéro</button>
-</div>
+<div class="prog" id="prog"></div>
+<h3>Badges</h3>
+<div class="badges" id="badges"></div>
+<button class="reset" id="reset" type="button">Tout remettre à zéro</button>
 </aside>
 </div>
 </div></main>
+
+<style>
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+#toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;display:grid;gap:8px;width:min(92vw,420px)}
+.toast{background:#0d1424;color:#fff;border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:tin .3s}
+.toast .medal{background:var(--gold);color:#0d1424;border:0}
+.toast b{display:block}
+@keyframes tin{from{transform:translateY(20px);opacity:0}}
+</style>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toasts" role="status"></div>
 
 <script>
 {
@@ -290,54 +399,137 @@ const TH=[
 {id:'isoler',n:'Isoler une lettre',r:`<p>Même méthode qu'une équation, mais avec des lettres à la place des nombres :</p><p>1. On enlève ce qui est <b>ajouté</b> ou <b>soustrait</b> (des deux côtés).<br>2. On divise par ce qui <b>multiplie</b> la lettre cherchée (des deux côtés).</p><div class="m">${h('y = 3x + 2')} &nbsp;→&nbsp; ${h('y - 2 = 3x')} &nbsp;→&nbsp; ${h('x = ')}${F('y - 2','3')}</div>`},
 {id:'frac',n:'Fractions',r:`<p>On peut multiplier ou diviser <b>le haut et le bas</b> d'une fraction par le même nombre (pas 0) : la valeur ne change pas.</p><div class="m">${F(2,3)} = ${F('2*4','3*4')} = ${F(8,12)}</div><p>Ça sert à <b>simplifier</b> (on divise) et à mettre au <b>même dénominateur</b> (on multiplie) avant d'additionner. On n'additionne jamais les dénominateurs : ${F(1,2)} + ${F(1,3)} ≠ ${F(2,5)}.</p>`}
 ];
+TH.push({id:'mix',n:'Mélange',r:`<p>Des exercices de <b>tous les thèmes</b>, tirés au hasard. Le meilleur entraînement pour le défi chrono : il faut reconnaître tout seul quelle règle utiliser.</p>`});
+const IDS=TH.slice(0,7).map(t=>t.id);
+G.mix=()=>{const id=pick(IDS),e=G[id]();e.th=id;return e};
 
-/* ---------- état ---------- */
+/* ---------- joueur ---------- */
 const $=i=>document.getElementById(i);
-let st={t:0,ex:null,k:0,done:false,ok:false,val:''};
-let score={};
-try{score=JSON.parse(localStorage.getItem('calc-lit-score')||'{}')||{}}catch(e){score={}}
-const save=()=>{try{localStorage.setItem('calc-lit-score',JSON.stringify(score))}catch(e){}};
+const RANKS=['Débutant','Apprenti','Calculateur','Équilibriste','Développeur','Factoriseur','Algébriste','Virtuose','Maître du calcul','Légende'];
+const fresh=()=>({xp:0,combo:0,best:{},bestN:0,score:{},badges:[],cnt:{ok:0,first:0,id:0,nuit:0},day:'',days:0,sound:false});
+let P=fresh();
+try{const o=JSON.parse(localStorage.getItem('calc-lit-v2')||'null');if(o)P={...P,...o,cnt:{...P.cnt,...o.cnt}};else{const old=JSON.parse(localStorage.getItem('calc-lit-score')||'null');if(old)P.score=old}}catch(e){}
+const save=()=>{try{localStorage.setItem('calc-lit-v2',JSON.stringify(P))}catch(e){}};
+const level=xp=>{let L=1;while(xp>=25*L*(L+1))L++;return L};
+const need=L=>25*L*(L+1);
+const mult=c=>c>=10?3:c>=5?2:c>=3?1.5:1;
+const stars=id=>{const v=(P.score[id]||[0])[0];return v>=30?3:v>=15?2:v>=5?1:0};
+const starTxt=n=>'★'.repeat(n)+`<span class="off">${'★'.repeat(3-n)}</span>`;
+const dayKey=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+const BADGES=[
+['premier','Premier pas','1','Réussir un exercice',()=>P.cnt.ok>=1],
+['s5','En série','5','5 réussites d\'affilée',()=>P.combo>=5],
+['s10','Inarrêtable','10','10 réussites d\'affilée',()=>P.combo>=10],
+['auto','Autonome','A','30 réussites du premier coup',()=>P.cnt.first>=30],
+['star','Trois étoiles','★','3 étoiles sur un thème',()=>IDS.some(id=>stars(id)===3)],
+['all','Touche-à-tout','∀','Réussir dans les 7 thèmes',()=>IDS.every(id=>(P.score[id]||[0])[0]>0)],
+['c10','Rapide','»','10 réussites en un défi chrono',()=>P.bestN>=10],
+['c20','Éclair','»»','20 réussites en un défi chrono',()=>P.bestN>=20],
+['id','Remarquable','²','10 identités remarquables',()=>P.cnt.id>=10],
+['nuit','Oiseau de nuit','☾','Réussir entre 23 h et 5 h',()=>P.cnt.nuit>0],
+['cent','Centurion','100','100 exercices réussis',()=>P.cnt.ok>=100]
+];
 
+/* ---------- effets ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('fx'),cx=cv.getContext('2d');let parts=[],raf=0;
+const COLS=['#ffd23f','#1f4fff','#ff3b5c','#6f8cff','#ffffff'];
+function burst(x,y,n=34){
+  if(RM)return;const dpr=devicePixelRatio||1;
+  if(cv.width!==innerWidth*dpr){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}
+  for(let k=0;k<n;k++)parts.push({x:x*dpr,y:y*dpr,vx:(Math.random()-.5)*12*dpr,vy:(-Math.random()*10-3)*dpr,l:50+R(0,30),c:pick(COLS),s:R(5,9)*dpr,r:Math.random()*6,vr:Math.random()-.5});
+  if(!raf)raf=requestAnimationFrame(loop);
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.l-->0);
+  for(const p of parts){p.vy+=.4*(devicePixelRatio||1);p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()}
+  raf=parts.length?requestAnimationFrame(loop):0;
+}
+const center=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+let ac=null;
+function ensureAC(){if(P.sound&&!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume().catch(()=>{})}
+function beep(seq){
+  if(!P.sound||!ac)return;let t=ac.currentTime;
+  for(const[f,d]of seq){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02);t+=d*.75}
+}
+function toast(sym,title,txt){
+  const d=document.createElement('div');d.className='toast';
+  d.innerHTML=`<span class="medal"></span><div><b></b><span></span></div>`;
+  d.querySelector('.medal').textContent=sym;d.querySelector('b').textContent=title;d.querySelector('div span').textContent=txt;
+  $('toasts').appendChild(d);setTimeout(()=>d.remove(),3600);
+}
+function floatXP(g){const s=document.createElement('span');s.className='xp';s.textContent=`+${g} XP`;$('card').appendChild(s);setTimeout(()=>s.remove(),1100)}
+
+/* ---------- état de la partie ---------- */
+let st={t:0,ex:null,k:0,done:false,ok:false,val:''};
+let mode='train',run=null,timer=0,lock=false;
+
+function header(){
+  const L=level(P.xp),lo=L>1?need(L-1):0,hi=need(L);
+  $('lv').textContent=L;$('rk').textContent=RANKS[Math.min(L,RANKS.length)-1];
+  $('xpb').style.width=(100*(P.xp-lo)/(hi-lo))+'%';
+  $('xpt').textContent=`${P.xp} XP · encore ${hi-P.xp} pour le niveau ${L+1}`;
+  const m=mult(P.combo);
+  $('chips').innerHTML=`<span class="${P.combo>=3?'hot':''}">Série : <b>${P.combo}</b>${m>1?` · ×${String(m).replace('.',',')}`:''}</span><span>Jours d'affilée : <b>${P.days||0}</b></span><span>Badges : <b>${P.badges.length}/${BADGES.length}</b></span><span>Meilleur chrono : <b>${Math.max(0,...Object.values(P.best))}</b> pts</span>`;
+  $('snd').textContent='Son : '+(P.sound?'oui':'non');$('snd').setAttribute('aria-pressed',P.sound);
+}
 function tabs(){
-  $('tabs').innerHTML=TH.map((t,i)=>{const sc=score[t.id];return`<button type="button" data-i="${i}" aria-pressed="${i===st.t}">${i+1}. ${t.n}${sc&&sc[1]?`<small>${sc[0]}/${sc[1]}</small>`:''}</button>`}).join('');
+  $('tabs').innerHTML=TH.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===st.t}" ${run?'disabled':''}>${i<7?i+1+'. ':''}${t.n}${i<7?`<span class="st">${starTxt(stars(t.id))}</span>`:''}</button>`).join('');
 }
 function side(){
-  const t=TH[st.t],sc=score[t.id]||[0,0];
-  $('rt').textContent=t.n;$('rule').innerHTML=t.r;
-  $('sc').textContent=sc[1]?`${sc[0]} / ${sc[1]}`:'0';
-  $('scl').textContent=sc[1]?'réussis du premier coup':'Aucun exercice fait sur ce thème pour l\'instant.';
-  $('scb').style.width=sc[1]?(100*sc[0]/sc[1])+'%':'0';
+  const t=TH[st.t];$('rt').textContent=t.n;$('rule').innerHTML=t.r;
+  if(t.id==='mix'){$('prog').innerHTML=`<p>Record au défi chrono en mélange : <b>${P.best.mix||0}</b> points.</p>`}
+  else{const sc=P.score[t.id]||[0,0],n=stars(t.id),nx=[5,15,30][n];
+    $('prog').innerHTML=`<div class="big3">${starTxt(n)}</div><p><b>${sc[0]}</b> réussis du premier coup sur ${sc[1]} essayés.${n<3?` Prochaine étoile à <b>${nx}</b>.`:' Thème maîtrisé !'}</p>`}
+  $('badges').innerHTML=BADGES.map(([id,n,sym,txt])=>`<div class="bd ${P.badges.includes(id)?'on':''}"><span class="medal">${sym}</span><div><b>${n}</b>${txt}</div></div>`).join('');
+}
+function comboPill(pop){
+  const c=P.combo,m=mult(c),el=$('cb');
+  el.textContent=c?`Combo ${c}${m>1?` · points ×${String(m).replace('.',',')}`:''}`:'Combo 0 : enchaîne 3 réussites pour multiplier les points';
+  el.className='combo'+(m>1?' on':'')+(pop?' big':'');
 }
 function render(){
   const e=st.ex;
-  $('ins').innerHTML=e.ins;$('q').innerHTML=e.q;
-  $('rep').value=st.val||'';
+  $('ins').innerHTML=e.ins;$('q').innerHTML=e.q;$('rep').value=st.val||'';
   $('steps').innerHTML=e.steps.slice(0,st.k).map(x=>`<li>${x}</li>`).join('');
   $('show').textContent=st.k===0?'Voir la correction':st.k<e.steps.length?'Étape suivante':'Correction complète';
   $('show').disabled=st.k>=e.steps.length;
-  tabs();side();
+  const ch=mode==='chrono';$('show').hidden=ch;$('next').hidden=ch;$('skip').hidden=!ch;$('hud').hidden=!ch;
+  comboPill();tabs();side();header();
 }
-function nouveau(){st.ex=G[TH[st.t].id]();st.k=0;st.done=false;st.ok=false;st.val='';$('fb').textContent='';$('fb').className='';render()}
+function nouveau(){
+  const id=TH[st.t].id;st.ex=G[id]();if(!st.ex.th)st.ex.th=id;
+  st.k=0;st.done=false;st.ok=false;st.val='';lock=false;
+  $('fb').textContent='';$('fb').className='';$('card').classList.remove('win');render();
+}
+function badgesCheck(){
+  for(const[id,n,sym,txt,f]of BADGES)if(!P.badges.includes(id)&&f()){P.badges.push(id);toast(sym,'Badge débloqué : '+n,txt);beep([[880,.12],[1175,.12],[1568,.2]]);burst(innerWidth/2,innerHeight-80,50)}
+}
+function addXP(g){
+  const before=level(P.xp);P.xp+=g;const L=level(P.xp);
+  if(L>before){toast(L,'Niveau '+L+' !','Nouveau rang : '+RANKS[Math.min(L,RANKS.length)-1]);beep([[523,.12],[659,.12],[784,.12],[1047,.3]]);burst(innerWidth/2,innerHeight/3,90)}
+}
+const ansH=e=>e.kind==='num'?N(e.ans):e.kind==='frac'?(e.ans[1]===1?N(e.ans[0]):F(e.ans[0],e.ans[1])):(e.tg?h(e.tg+' = '):'')+h(e.ans);
 
 function verdict(e,txt){
-  const raw=txt.trim();if(!raw)return['ko','Écris ta réponse dans la case.'];
+  const raw=txt.trim();if(!raw)return['mid','Écris ta réponse dans la case.'];
   try{
     if(e.kind==='num'){
       const v=parse(raw.replace(/^\s*x\s*=/i,''))({});
       if(near(v,e.ans))return['ok','Bravo, c\'est juste !'];
-      if(e.ans!==0&&near(v,-e.ans))return['ko','Presque : c\'est le bon nombre mais pas le bon signe. Regarde où le signe a changé.'];
+      if(e.ans!==0&&near(v,-e.ans))return['ko','Presque : c\'est le bon nombre mais pas le bon signe.'];
       return['ko','Pas encore. Reprends ton calcul ou regarde la correction étape par étape.'];
     }
     if(e.kind==='frac'){
       const m=raw.replace(/[−–]/g,'-').replace(/\s/g,'').match(/^(-?\d+)(?:\/(\d+))?$/);
-      if(!m)return['ko','Écris une fraction comme 3/4 (ou un nombre entier).'];
-      const n=+m[1],d=m[2]?+m[2]:1;if(!d)return['ko','On ne peut pas diviser par 0.'];
+      if(!m)return['mid','Écris une fraction comme 3/4 (ou un nombre entier).'];
+      const n=+m[1],d=m[2]?+m[2]:1;if(!d)return['mid','On ne peut pas diviser par 0.'];
       if(!near(n/d,e.ans[0]/e.ans[1]))return['ko','Pas encore. Reprends ton calcul ou regarde la correction étape par étape.'];
       if(gcd(n,d)!==1)return['mid','C\'est la bonne valeur, mais on peut encore simplifier.'];
       return['ok','Bravo, c\'est juste !'];
     }
-    let z=raw;if(e.tg)z=z.replace(new RegExp('^\\s*'+e.tg+'\\s*='),'');
-    else z=z.replace(/^\s*=/,'');
+    let z=raw;if(e.tg)z=z.replace(new RegExp('^\\s*'+e.tg+'\\s*='),'');else z=z.replace(/^\s*=/,'');
     const f=parse(z),g=parse(e.ans);
     if(!same(f,g,e.vars))return['ko','Pas encore. Reprends ton calcul ou regarde la correction étape par étape.'];
     if(e.noP&&/[()]/.test(z))return['mid','C\'est égal, mais il reste des parenthèses : il faut les enlever.'];
@@ -345,25 +537,96 @@ function verdict(e,txt){
     if(e.tg&&new RegExp(e.tg).test(z))return['ko',`Il reste du ${e.tg} dans ta réponse : il doit être tout seul d'un côté.`];
     return['ok','Bravo, c\'est juste !'];
   }catch(err){
-    if(err&&err.lettre)return['ko',`Je ne m'attendais pas à la lettre « ${err.lettre} » ici.`];
-    return['ko','Je n\'ai pas compris l\'écriture. Exemple : 3x^2 - 2x + 1 ou (y + 6)/3'];
+    if(err&&err.lettre)return['mid',`Je ne m'attendais pas à la lettre « ${err.lettre} » ici.`];
+    return['mid','Je n\'ai pas compris l\'écriture. Exemple : 3x^2 - 2x + 1 ou (y + 6)/3'];
   }
 }
+function fb(t,c){$('fb').textContent=t;$('fb').className=c}
+
 function check(){
-  st.val=$('rep').value;const[c,m]=verdict(st.ex,st.val);
-  $('fb').textContent=m;$('fb').className=c==='ok'?'ok':'ko';
-  if(c==='mid')return;
-  if(!st.done){st.done=true;const id=TH[st.t].id,sc=score[id]||[0,0];sc[1]++;if(c==='ok'&&st.k===0)sc[0]++;score[id]=sc;save();tabs();side()}
-  if(c==='ok')st.ok=true;
+  if(lock)return;ensureAC();
+  st.val=$('rep').value;const[c,msg]=verdict(st.ex,st.val);
+  if(c==='mid'){fb(msg,'ko');return}
+  const first=!st.done,th=st.ex.th,sc=P.score[th]||[0,0];
+  if(first){st.done=true;sc[1]++}
+  if(c==='ok'){
+    if(st.ok)return;st.ok=true;
+    let g=0,txt=msg;
+    if(first&&st.k===0){P.combo++;g=Math.round(10*mult(P.combo));sc[0]++;P.cnt.first++}
+    else if(st.k===0){g=3;txt='Juste, cette fois ! +3 XP (le combo repart de zéro).'}
+    else txt='Juste ! Pas d\'XP puisque tu as regardé la correction, mais c\'est comme ça qu\'on apprend.';
+    P.cnt.ok++;if(th==='id')P.cnt.id++;
+    const hr=new Date().getHours();if(hr>=23||hr<5)P.cnt.nuit++;
+    const today=dayKey(new Date());if(P.day!==today){P.days=P.day===dayKey(new Date(Date.now()-864e5))?(P.days||0)+1:1;P.day=today}
+    P.score[th]=sc;
+    fb(txt,'ok');$('card').classList.add('win');
+    if(g){floatXP(g);addXP(g)}
+    const[x,y]=center($('check'));burst(x,y,g>=20?55:30);
+    beep(P.combo>=5?[[784,.08],[988,.08],[1319,.16]]:[[660,.08],[880,.14]]);
+    if(mode==='chrono'&&run){run.ok++;run.pts+=g;lock=true;setTimeout(()=>{if(run)nouveau();$('rep').focus()},500)}
+    badgesCheck();
+  }else{
+    P.combo=0;P.score[th]=sc;
+    $('card').classList.remove('shake');void $('card').offsetWidth;$('card').classList.add('shake');
+    beep([[220,.18]]);
+    if(mode==='chrono'&&run){run.miss.push(st.ex);fb('Raté ! La réponse était : ','ko');$('fb').insertAdjacentHTML('beforeend',ansH(st.ex));lock=true;setTimeout(()=>{if(run){nouveau();$('rep').focus()}},1500)}
+    else fb(msg,'ko');
+  }
+  save();comboPill(c==='ok');header();tabs();side();
 }
 
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.t=+b.dataset.i;nouveau()});
+/* ---------- défi chrono ---------- */
+const DUR=90000;
+function setMode(m){
+  mode=m;$('mTrain').setAttribute('aria-pressed',m==='train');$('mChrono').setAttribute('aria-pressed',m==='chrono');
+  stopRun();$('end').hidden=true;
+  if(m==='chrono'){$('play').hidden=true;$('intro').hidden=false;$('recIntro').textContent=`Ton record sur « ${TH[st.t].n} » : ${P.best[TH[st.t].id]||0} points.`}
+  else{$('intro').hidden=true;$('play').hidden=false;nouveau()}
+  tabs();
+}
+function startRun(){
+  ensureAC();run={end:Date.now()+DUR,pts:0,ok:0,miss:[]};
+  $('intro').hidden=true;$('end').hidden=true;$('play').hidden=false;nouveau();$('rep').focus();
+  clearInterval(timer);timer=setInterval(tick,200);tick();beep([[523,.1],[523,.1],[784,.2]]);
+}
+function tick(){
+  if(!run)return;const left=Math.max(0,run.end-Date.now()),s=Math.ceil(left/1000);
+  $('tm').textContent=s;$('tm').className='t'+(s<=10?' low':'');$('tb').style.width=(100*left/DUR)+'%';
+  $('pts').textContent=run.pts;$('nok').textContent=run.ok;
+  if(left<=0)finish();
+}
+function stopRun(){clearInterval(timer);run=null;lock=false}
+function finish(){
+  const r=run,id=TH[st.t].id;stopRun();
+  const old=P.best[id]||0,rec=r.pts>old;if(rec)P.best[id]=r.pts;
+  if(r.ok>P.bestN)P.bestN=r.ok;save();
+  $('play').hidden=true;$('end').hidden=false;
+  $('ePts').textContent=r.pts+' pts';
+  $('eRec').innerHTML=rec&&r.pts>0?'<span class="nr">Nouveau record !</span>':`<p class="rec">Record à battre : ${old} points.</p>`;
+  $('eTxt').textContent=`${r.ok} bonne${r.ok>1?'s':''} réponse${r.ok>1?'s':''}, ${r.miss.length} erreur${r.miss.length>1?'s':''} ou exercice${r.miss.length>1?'s':''} passé${r.miss.length>1?'s':''}.`;
+  $('eMiss').innerHTML=r.miss.length?`<h3>À revoir</h3>`+r.miss.map(e=>`<details><summary>${e.q} &nbsp;→&nbsp; ${ansH(e)}</summary><ol>${e.steps.map(x=>`<li>${x}</li>`).join('')}</ol></details>`).join(''):'<p>Aucune erreur. Impressionnant.</p>';
+  if(rec&&r.pts>0){burst(innerWidth/2,innerHeight/3,100);beep([[523,.12],[659,.12],[784,.12],[1047,.3]])}
+  badgesCheck();header();tabs();side();
+}
+
+/* ---------- événements ---------- */
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st.t=+b.dataset.i;if(mode==='chrono')setMode('chrono');else nouveau()});
+$('mTrain').addEventListener('click',()=>setMode('train'));
+$('mChrono').addEventListener('click',()=>setMode('chrono'));
+$('go').addEventListener('click',startRun);$('again').addEventListener('click',startRun);
+$('back').addEventListener('click',()=>setMode('train'));
 $('check').addEventListener('click',check);
 $('rep').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}});
 $('rep').addEventListener('input',()=>{st.val=$('rep').value});
-$('show').addEventListener('click',()=>{if(st.k<st.ex.steps.length){st.k++;render();$('steps').lastElementChild?.scrollIntoView({block:'nearest'})}});
+$('show').addEventListener('click',()=>{if(st.k<st.ex.steps.length){st.k++;render();const l=$('steps').lastElementChild;if(l&&l.scrollIntoView)l.scrollIntoView({block:'nearest'})}});
 $('next').addEventListener('click',()=>{nouveau();$('rep').focus()});
-$('reset').addEventListener('click',()=>{delete score[TH[st.t].id];save();tabs();side()});
+$('skip').addEventListener('click',()=>{if(!run||lock)return;P.combo=0;run.miss.push(st.ex);save();nouveau();$('rep').focus()});
+$('snd').addEventListener('click',()=>{P.sound=!P.sound;ensureAC();save();header();beep([[880,.1]])});
+let armed=0;
+$('reset').addEventListener('click',()=>{
+  if(Date.now()-armed>4000){armed=Date.now();$('reset').textContent='Sûr ? Clique encore pour tout effacer (XP, badges, records)';setTimeout(()=>{$('reset').textContent='Tout remettre à zéro'},4000);return}
+  const snd=P.sound;P=fresh();P.sound=snd;save();$('reset').textContent='Tout remettre à zéro';header();tabs();side();comboPill();
+});
 const K=['x','y','²','(',')','/','−','+'];
 $('keys').innerHTML=K.map(k=>`<button type="button" data-k="${k}" aria-label="Insérer ${k}">${k==='x'||k==='y'?`<i>${k}</i>`:k}</button>`).join('');
 $('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=$('rep'),k=b.dataset.k==='−'?'-':b.dataset.k,a=r.selectionStart??r.value.length,z=r.selectionEnd??a;r.value=r.value.slice(0,a)+k+r.value.slice(z);r.focus();r.setSelectionRange(a+k.length,a+k.length);st.val=r.value});
